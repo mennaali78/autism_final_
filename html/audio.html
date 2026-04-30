@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الاستجابة للإشارات الصوتية</title>
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/shared.css">
+    <link rel="stylesheet" href="../css/all.min.css">
+
+    <style>
+        :root {
+            --primary-blue: #2b6cb0;
+            --bg-light-blue: #eaf2fb;
+            --sidebar-hover: #dce6f5;
+            --text-dark: #333;
+            --accent-purple: #6c63ff;
+            --gray-light: #f8fafc;
+        }
+        body {
+            direction: rtl;
+            font-family: 'Arial', sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding-top: var(--nav-h);
+        }
+
+
+
+        /* ==== Sidebar (التصميم الأزرق المعتمد) ==== */
+        .sidebar {
+            background: var(--bg-light-blue);
+            padding: 20px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            height: fit-content;
+        }
+
+        .menu {
+            padding: 12px 15px;
+            border-radius: 15px;
+            background: var(--sidebar-hover);
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: 0.3s;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .menu:hover { background: #c8dbf3; color: var(--primary-blue); }
+        .menu.active { background: var(--primary-blue); color: white !important; }
+
+        /* ==== Content ==== */
+        .main-card {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .audio-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px;
+            background: #fdfdfd;
+            border-radius: 18px;
+            margin-bottom: 12px;
+            border: 1px solid #eaf2fb;
+            transition: 0.3s;
+        }
+        .audio-item:hover { transform: scale(1.01); background: #f0f7ff; }
+
+        .play-btn {
+            background: #2b6cb0;
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+        .play-btn:hover { background: #1a4971; transform: rotate(15deg); }
+
+        /* ==== Right Panel Stats ==== */
+        .stat-box {
+            background: #fff;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-bottom: 5px solid #2b6cb0;
+            margin-bottom: 15px;
+        }
+        .stat-box h2 { color: #2b6cb0; font-weight: 900; }
+
+        .log-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: #2b6cb0;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        textarea {
+            width: 100%;
+            border-radius: 15px;
+            border: 1px solid #dce6f5;
+            padding: 12px;
+            resize: none;
+            background: #fcfdfe;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ═══════════════════════ NAVBAR ═══════════════════════ -->
+<nav class="auticare-nav" role="navigation" aria-label="القائمة الرئيسية">
+  <div class="nav-wrap">
+    <div class="nav-logo">
+      <a href="../index.html" aria-label="الصفحة الرئيسية">
+        <img src="../images/LOGO.png" alt="أوتي كير">
+      </a>
+    </div>
+
+    <ul class="nav-menu" role="list">
+      <li><a href="../index.html">الرئيسية</a></li>
+      <li><a href="./screening.html">الفحص المبكر</a></li>
+      <li><a href="./resources.html">الموارد</a></li>
+      <li><a href="./progress.html">التقدم</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="./log.html" class="btn-ac btn-ac-primary">تسجيل الدخول</a>
+      <a href="./profile.html" aria-label="الملف الشخصي">
+        <img src="../images/child.jpg" class="nav-avatar" alt="الملف الشخصي">
+      </a>
+      <button type="button" class="nav-burger" id="navBurger" aria-expanded="false" aria-label="فتح القائمة">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile drawer -->
+<div class="nav-drawer" id="navDrawer" aria-hidden="true">
+  <a href="../index.html">الرئيسية</a>
+  <a href="./screening.html">الفحص المبكر</a>
+  <a href="./resources.html">الموارد</a>
+  <a href="./progress.html">التقدم</a>
+  <a href="./log.html" class="drawer-login">تسجيل الدخول</a>
+</div>
+
+<div class="container-fluid px-4">
+    <div class="row g-4">
+        
+        <aside class="col-lg-3">
+            <div class="sidebar">
+                <a href="../Html/progress.html" class="menu">مواعيد العلاج</a>
+                <a href="../Html/communication.html" class="menu">التواصل والتفاعل</a>
+                <a href="../Html/speech.html" class="menu">تطور الكلام</a>
+                <a href="../Html/audio.html" class="menu active">الاستجابة للإشارات الصوتية</a>
+                <a href="../Html/emotions.html" class="menu">تمييز المشاعر</a>
+                <a href="../Html/meltdown.html" class="menu">متابعة النوبات</a>
+                <a href="../Html/learning.html" class="menu">مواد التعلم</a>
+            </div>
+        </aside>
+
+        <div class="col-lg-6">
+            <div class="main-card">
+                <h3 class="fw-bold text-center mb-4">اختبار الأصوات البيئية</h3>
+                <p class="text-center text-muted mb-4">اضغط على زر التشغيل وراقب استجابة طفلك الحسية</p>
+                
+                <div class="audio-list">
+                    <div class="audio-item">
+                        <span class="fw-bold"><i class="fas fa-dog me-3 text-primary"></i> نباح كلب</span>
+                        <button class="play-btn" onclick="playAudio('../Audios/dog_audio.mp3')"><i class="fas fa-play"></i></button>
+                    </div>
+                    <div class="audio-item">
+                        <span class="fw-bold"><i class="fas fa-door-open me-3 text-primary"></i> جرس الباب</span>
+                        <button class="play-btn" onclick="playAudio('../Audios/صوت الجرس.mp3')"><i class="fas fa-play"></i></button>
+                    </div>
+                    <div class="audio-item">
+                        <span class="fw-bold"><i class="fas fa-hands me-3 text-primary"></i> صوت تصفيق</span>
+                        <button class="play-btn" onclick="playAudio('../Audios/clapping_audio.wav')"><i class="fas fa-play"></i></button>
+                    </div>
+                    <div class="audio-item">
+                        <span class="fw-bold"><i class="fas fa-car-side me-3 text-primary"></i> بوق سيارة</span>
+                        <button class="play-btn" onclick="playAudio('../Audios/بوق السيارة.mp3')"><i class="fas fa-play"></i></button>
+                    </div>
+                    <div class="audio-item">
+                        <span class="fw-bold"><i class="fas fa-faucet me-3 text-primary"></i> جريان الماء</span>
+                        <button class="play-btn" onclick="playAudio('../Audios/جريان الماء.mp3')"><i class="fas fa-play"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3">
+            <div class="stat-box">
+                <h2>٧٢٪</h2>
+                <p class="fw-bold">دقة التعرف على الأصوات</p>
+            </div>
+            
+            <div class="main-card">
+                <h5 class="fw-bold mb-3">ملاحظات الجلسة</h5>
+                <textarea rows="5" placeholder="اكتب رد فعل الطفل.. هل التفت؟ هل فزع؟ هل ابتسم؟"></textarea>
+                
+                <label class="mt-3 fw-bold small">سرعة الاستجابة:</label>
+                <select class="form-select mt-1 border-0 shadow-sm" style="background: #f8fafc;">
+                    <option>فورية</option>
+                    <option selected>متأخرة قليلاً</option>
+                    <option>لا توجد استجابة</option>
+                </select>
+                
+                <button class="log-btn">تحديث السجل اليومي</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // وظيفة تشغيل الصوت
+    let currentAudio = null;
+
+    function playAudio(url) {
+        if (currentAudio) {
+            currentAudio.pause();
+        }
+        currentAudio = new Audio(url);
+        currentAudio.play();
+    }
+</script>
+
+<script>
+  // ── Navbar hamburger ──
+  (function () {
+    var burger = document.getElementById('navBurger');
+    var drawer = document.getElementById('navDrawer');
+    if (!burger || !drawer) return;
+
+    function openDrawer() {
+      drawer.classList.add('is-open');
+      burger.classList.add('is-open');
+      burger.setAttribute('aria-expanded', 'true');
+      drawer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('is-open');
+      burger.classList.remove('is-open');
+      burger.setAttribute('aria-expanded', 'false');
+      drawer.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    burger.addEventListener('click', function () {
+      drawer.classList.contains('is-open') ? closeDrawer() : openDrawer();
+    });
+
+    document.addEventListener('click', function (e) {
+      if (drawer.classList.contains('is-open') &&
+          !drawer.contains(e.target) &&
+          !burger.contains(e.target)) {
+        closeDrawer();
+      }
+    });
+
+    drawer.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', closeDrawer);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeDrawer();
+    });
+  }());
+</script>
+
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مغامرة الحروف العربية - 28 مستوى</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --success: #00b894;
+            --danger: #ff7675;
+            --bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .game-card {
+            background: white;
+            width: 95%;
+            max-width: 800px;
+            padding: 30px;
+            border-radius: 40px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .header-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .progress-container {
+            flex-grow: 1;
+            height: 15px;
+            background: #eee;
+            border-radius: 10px;
+            margin: 0 15px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6c5ce7, #a29bfe);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .level-badge {
+            background: var(--primary);
+            color: white;
+            padding: 5px 20px;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+
+        .letter-display {
+            font-size: 5rem;
+            color: var(--primary);
+            font-weight: 900;
+            margin: 10px 0;
+            display: block;
+            text-shadow: 2px 2px #eee;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .option-card {
+            background: #fff;
+            border: 4px solid #f0f0f0;
+            border-radius: 25px;
+            padding: 15px;
+            cursor: pointer;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .option-card:hover { transform: translateY(-10px); border-color: var(--primary); }
+
+        .option-card img {
+            width: 100%;
+            height: 140px;
+            object-fit: contain;
+            pointer-events: none;
+            border-radius: 15px;
+        }
+
+        .option-card p {
+            margin: 10px 0 0;
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #2d3436;
+        }
+
+        .option-card.correct { background: #d1fae5; border-color: var(--success); transform: scale(1.05); }
+        .option-card.wrong { background: #fee2e2; border-color: var(--danger); animation: shake 0.4s; }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .footer { margin-top: 30px; min-height: 80px; }
+        
+        .btn-next {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 12px 50px;
+            border-radius: 20px;
+            font-size: 1.5rem;
+            font-family: 'Cairo';
+            cursor: pointer;
+            display: none;
+            box-shadow: 0 8px 15px rgba(0,184,148,0.3);
+        }
+
+        #win-overlay {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-card">
+    <div id="game-ui">
+        <div class="header-info">
+            <span class="level-badge" id="level-text">مُسْتَوَى 1</span>
+            <div class="progress-container">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <span id="star-score" style="font-size: 1.5rem;">⭐ 0</span>
+        </div>
+
+        <div class="question-box">
+            <span class="letter-display" id="target-letter">أ</span>
+            <h2 style="margin:0; color:#636e72;">مَا هِيَ الصُّورَةُ الَّتِي تَبْدَأُ بِهَذَا الحَرْفِ؟</h2>
+        </div>
+
+        <div class="options-grid" id="options-grid"></div>
+
+        <div class="footer">
+            <h2 id="feedback-text"></h2>
+            <button class="btn-next" id="next-btn" onclick="nextLevel()">رَائِع! المُسْتَوَى التَّالِي ➔</button>
+        </div>
+    </div>
+
+    <div id="win-overlay">
+        <h1 style="font-size: 4rem; color: var(--primary); margin:0;">🎉 عَبْقَرِيُّ الحُرُوفِ! 🎉</h1>
+        <p style="font-size: 1.5rem;">لَقَدْ تَعَلَّمْتَ الـ 28 حَرْفاً كَامِلاً.. أَنْتَ رَائِعٌ جِدّاً!</p>
+        <button class="btn-next" style="display:block; margin-top:30px" onclick="location.reload()">إِعَادَةُ المُغَامَرَةِ 🔄</button>
+    </div>
+</div>
+
+<script>
+    // --- تحديث أسماء الملفات لتطابق لقطة الشاشة تماماً ---
+    const audioFiles = {
+        'أ': '001-alif',   'ب': 'ba',        'ت': '003-taa',   'ث': '004-tha',
+        'ج': '005-jeem',   'ح': '006-haa',   'خ': '007-khaa',  'د': '008-dal',
+        'ذ': '009-dhal',   'ر': '010-raa',   'ز': '011-jaa',   'س': '012-seen',
+        'ش': '013-sheen',  'ص': '014-saad',  'ض': '015-dhaad', 'ط': '016-toa',
+        'ظ': '017-dhaa',   'ع': '018-ain',   'غ': '019-ghain', 'ف': '020-faa',
+        'ق': '021-qaaf',   'ك': '022-kaaf',  'ل': '023-laam',  'م': '024-meem',
+        'ن': '025-noon',   'هـ': '027-ha',   'و': '026-waw',   'ي': '029-yaa'
+    };
+
+    // أصوات الحيوانات والتشجيع كما تظهر في المجلد
+    const extraAudios = {
+        'correct': 'clapping_audio',
+        'wrong': 'cat_audio', // أو أي صوت تنبيه آخر تفضلينه
+        'win': 'clapping_audio'
+    };
+
+    const alphabetData = [
+        { letter: 'أ', correct: { name: 'أَرْنَبٌ', img: '../images/ارنب.jpg' }, others: [{name:'بَطَّةٌ', img:'../images/بطه.jpg'}, {name:'قِطَّةٌ', img:'../images/قطه.jpg'}] },
+        { letter: 'ب', correct: { name: 'بَطَّةٌ', img: '../images/بطه.jpg' }, others: [{name:'أَسَدٌ', img:'../images/اسد.jpg'}, {name:'تُفَّاحٌ', img:'../images/apple.jpg'}] },
+        { letter: 'ت', correct: { name: 'تِمْسَاحٌ', img: '../images/تمساح.jpg' }, others: [{name:'كَلْبٌ', img:'../images/كلب.jpg'}, {name:'مَوْزٌ', img:'../images/banana.jpg'}] },
+        { letter: 'ث', correct: { name: 'ثَعْلَبٌ', img: '../images/ثعلب.jpg' }, others: [{name:'جَمَلٌ', img:'../images/جمل.jpg'}, {name:'دُبٌّ', img:'../images/دب.jpg'}] },
+        { letter: 'ج', correct: { name: 'جَمَلٌ', img: '../images/جمل.jpg' }, others: [{name:'فِيلٌ', img:'../images/فيل.jpg'}, {name:'أَسَدٌ', img:'../images/اسد.jpg'}] },
+        { letter: 'ح', correct: { name: 'حِصَانٌ', img: '../images/حصان.jpg' }, others: [{name:'دُبٌّ', img:'../images/دب.jpg'}, {name:'سَمَكَةٌ', img:'../images/سمكه.jpg'}] },
+        { letter: 'خ', correct: { name: 'خَرُوفٌ', img: '../images/خروف.jpg' }, others: [{name:'بَطَّةٌ', img:'../images/بطه.jpg'}, {name:'ثَوْرٌ', img:'../images/ثور.jpg'}] },
+        { letter: 'د', correct: { name: 'دُبٌّ', img: '../images/دب.jpg' }, others: [{name:'زَرَافَةٌ', img:'../images/زرافه.jpg'}, {name:'رُمَّانٌ', img:'../images/رمان.jpg'}] },
+        { letter: 'ذ', correct: { name: 'ذِئْبٌ', img: '../images/ذئب.jpg' }, others: [{name:'فِيلٌ', img:'../images/فيل.jpg'}, {name:'قِطَّةٌ', img:'../images/قطه.jpg'}] },
+        { letter: 'ر', correct: { name: 'رُمَّانٌ', img: '../images/رمان.jpg' }, others: [{name:'مَوْزٌ', img:'../images/banana.jpg'}, {name:'تُفَّاحٌ', img:'../images/apple.jpg'}] },
+        { letter: 'ز', correct: { name: 'زَرَافَةٌ', img: '../images/زرافه.jpg' }, others: [{name:'أَسَدٌ', img:'../images/اسد.jpg'}, {name:'جَمَلٌ', img:'../images/جمل.jpg'}] },
+        { letter: 'س', correct: { name: 'سَمَكَةٌ', img: '../images/سمكه.jpg' }, others: [{name:'كَلْبٌ', img:'../images/كلب.jpg'}, {name:'تِمْسَاحٌ', img:'../images/تمساح.jpg'}] },
+        { letter: 'ش', correct: { name: 'شَمْسٌ', img: '../images/شمس.jpg' }, others: [{name:'قَمَرٌ', img:'../images/قمر.jpg'}, {name:'وَرْدَةٌ', img:'../images/ورده.jpg'}] },
+        { letter: 'ص', correct: { name: 'صَقْرٌ', img: '../images/صقر.jpg' }, others: [{name:'عُصْفُورٌ', img:'../images/عصفور.jpg'}, {name:'بَطَّةٌ', img:'../images/بطه.jpg'}] },
+        { letter: 'ض', correct: { name: 'ضِفْدَعٌ', img: '../images/ضفدع.jpg' }, others: [{name:'سَمَكَةٌ', img:'../images/سمكه.jpg'}, {name:'قِطَّةٌ', img:'../images/قطه.jpg'}] },
+        { letter: 'ط', correct: { name: 'طَائِرَةٌ', img: '../images/طيارة.jpg' }, others: [{name:'سَيَّارَةٌ', img:'../images/سيارة.jpg'}, {name:'دَرَّاجَةٌ', img:'../images/عجله.jpg'}] },
+        { letter: 'ظ', correct: { name: 'ظَرْفٌ', img: '../images/ظرف.jpg' }, others: [{name:'كِتَابٌ', img:'../images/كتاب.png'}, {name:'قَلَمٌ', img:'../images/قلم.png'}] },
+        { letter: 'ع', correct: { name: 'عُصْفُورٌ', img: '../images/عصفور.jpg' }, others: [{name:'نَحْلَةٌ', img:'../images/نحله.jpg'}, {name:'فَرَاشَةٌ', img:'../images/فراشه.jpg'}] },
+        { letter: 'غ', correct: { name: 'غَزَالَةٌ', img: '../images/غزاله.jpg' }, others: [{name:'فِيلٌ', img:'../images/فيل.jpg'}, {name:'دُبٌّ', img:'../images/دب.jpg'}] },
+        { letter: 'ف', correct: { name: 'فِيلٌ', img: '../images/فيل.jpg' }, others: [{name:'نَمِرٌ', img:'../images/نمر.jpg'}, {name:'حِصَانٌ', img:'../images/حصان.jpg'}] },
+        { letter: 'ق', correct: { name: 'قِطَّةٌ', img: '../images/قطه.jpg' }, others: [{name:'كَلْبٌ', img:'../images/كلب.jpg'}, {name:'فَأْرٌ', img:'../images/فأر.jpg'}] },
+        { letter: 'ك', correct: { name: 'كَلْبٌ', img: '../images/كلب.jpg' }, others: [{name:'قِطَّةٌ', img:'../images/قطه.jpg'}, {name:'أَسَدٌ', img:'../images/اسد.jpg'}] },
+        { letter: 'ل', correct: { name: 'لَيْمُونٌ', img: '../images/ليمون.jpg' }, others: [{name:'تُفَّاحٌ', img:'../images/apple.jpg'}, {name:'مَوْزٌ', img:'../images/banana.jpg'}] },
+        { letter: 'م', correct: { name: 'مَوْزٌ', img: '../images/banana.jpg' }, others: [{name:'عِنَبٌ', img:'../images/عنب.jpg'}, {name:'فَرَاوِلَةٌ', img:'../images/فراوله.jpg'}] },
+        { letter: 'ن', correct: { name: 'نَحْلَةٌ', img: '../images/نحله.jpg' }, others: [{name:'فَرَاشَةٌ', img:'../images/فراشه.jpg'}, {name:'ذُبَابَةٌ', img:'../images/ذبابه.jpg'}] },
+        { letter: 'هـ', correct: { name: 'هُدْهُدٌ', img: '../images/هدهد.jpg' }, others: [{name:'صَقْرٌ', img:'../images/صقر.jpg'}, {name:'حَمَامَةٌ', img:'../images/حمامه.jpg'}] },
+        { letter: 'و', correct: { name: 'وَرْدَةٌ', img: '../images/ورده.jpg' }, others: [{name:'شَجَرَةٌ', img:'../images/شجره.jpg'}, {name:'عُشْبٌ', img:'../images/عشب.jpg'}] },
+        { letter: 'ي', correct: { name: 'يَدٌ', img: '../images/يد.jpg' }, others: [{name:'رَأْسٌ', img:'../images/رأس.jpg'}, {name:'عَيْنٌ', img:'../images/عين.jpg'}] }
+    ];
+
+    let currentLevel = 0;
+    let score = 0;
+    let canClick = true;
+
+    function playAudio(fileName) {
+        if (!fileName) return;
+        // ملاحظة: لقطة الشاشة توضح وجود ملف WAV أيضاً، الكود يدعم MP3 بشكل أساسي
+        const audio = new Audio(`../Audios/${fileName}.mp3`);
+        audio.play().catch(err => console.error("صوت غير موجود:", fileName));
+    }
+
+    function initLevel() {
+        if (currentLevel >= alphabetData.length) {
+            showWinScreen();
+            return;
+        }
+
+        canClick = true;
+        const levelData = alphabetData[currentLevel];
+        document.getElementById('target-letter').innerText = levelData.letter;
+        document.getElementById('level-text').innerText = `مُسْتَوَى ${currentLevel + 1}`;
+        document.getElementById('progress-fill').style.width = `${(currentLevel / alphabetData.length) * 100}%`;
+        document.getElementById('next-btn').style.display = 'none';
+        document.getElementById('feedback-text').innerText = '';
+
+        const grid = document.getElementById('options-grid');
+        grid.innerHTML = '';
+
+        let choices = [
+            { ...levelData.correct, isCorrect: true },
+            { ...levelData.others[0], isCorrect: false },
+            { ...levelData.others[1], isCorrect: false }
+        ];
+        choices.sort(() => Math.random() - 0.5);
+
+        choices.forEach(choice => {
+            const card = document.createElement('div');
+            card.className = 'option-card';
+            card.innerHTML = `
+                <img src="${choice.img}" onerror="this.src='https://via.placeholder.com/150/6c5ce7/ffffff?text=${choice.name}'">
+                <p>${choice.name}</p>
+            `;
+            card.onclick = () => checkAnswer(choice.isCorrect, card);
+            grid.appendChild(card);
+        });
+
+        // تشغيل صوت الحرف من المجلد
+        playAudio(audioFiles[levelData.letter]);
+    }
+
+    function checkAnswer(isCorrect, element) {
+        if (!canClick) return;
+
+        if (isCorrect) {
+            canClick = false;
+            element.classList.add('correct');
+            score++;
+            document.getElementById('star-score').innerText = `⭐ ${score}`;
+            document.getElementById('feedback-text').innerText = 'أَحْسَنْتَ يَا ذَكِيُّ! 🌟';
+            document.getElementById('feedback-text').style.color = 'var(--success)';
+            document.getElementById('next-btn').style.display = 'inline-block';
+            
+            playAudio(extraAudios.correct); 
+        } else {
+            element.classList.add('wrong');
+            document.getElementById('feedback-text').innerText = 'حَاوِلْ مَرَّةً أُخْرَى ❤️';
+            document.getElementById('feedback-text').style.color = 'var(--danger)';
+            
+            playAudio(extraAudios.wrong); 
+            setTimeout(() => element.classList.remove('wrong'), 500);
+        }
+    }
+
+    function nextLevel() {
+        currentLevel++;
+        initLevel();
+    }
+
+    function showWinScreen() {
+        document.getElementById('game-ui').style.display = 'none';
+        document.getElementById('win-overlay').style.display = 'flex';
+        playAudio(extraAudios.win);
+    }
+
+    initLevel();
+</script>
+</body>
+</html>

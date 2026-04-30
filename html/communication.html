@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تتبع التقدم | التواصل والتفاعل</title>
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/shared.css">
+    <link rel="stylesheet" href="../css/all.min.css">
+
+    <style>
+        :root {
+            --primary-blue: #2b6cb0;
+            --bg-light-blue: #eaf2fb;
+            --sidebar-hover: #dce6f5;
+            --text-dark: #333;
+        }
+
+        body {
+            direction: rtl;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding-top: var(--nav-h);
+        }
+
+        .sidebar {
+            background: var(--bg-light-blue);
+            padding: 20px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .menu {
+            padding: 12px 15px;
+            border-radius: 15px;
+            background: var(--sidebar-hover);
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: bold;
+            text-align: center;
+        }
+        .menu.active { background: var(--primary-blue); color: white; }
+
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            height: 100%;
+        }
+
+        .circle-progress {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-weight: bold;
+            position: relative;
+        }
+        .circle-progress::before {
+            content: "";
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+        }
+        .circle-progress span { position: relative; z-index: 1; }
+
+        /* تعديلات الرسم البياني المطور */
+        .chart-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            height: 200px;
+            padding: 10px 0;
+        }
+        .bar-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 10%;
+        }
+        .bar {
+            width: 100%;
+            border-radius: 6px 6px 0 0;
+            transition: 0.5s ease-out;
+            position: relative;
+        }
+        .bar:hover::after {
+            content: attr(title);
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 11px;
+            font-weight: bold;
+            color: var(--primary-blue);
+        }
+
+        .milestone-item {
+            background: #fcfdfe;
+            border: 1px solid #edf2f7;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-custom {
+            background: var(--primary-blue);
+            color: white;
+            border-radius: 12px;
+            padding: 10px 20px;
+            border: none;
+            font-weight: bold;
+        }
+        
+        .bg-primary-subtle { background-color: #e2eefe !important; }
+        .bg-info-subtle { background-color: #e0f7ff !important; }
+
+    </style>
+</head>
+<body>
+
+<!-- ═══════════════════════ NAVBAR ═══════════════════════ -->
+<nav class="auticare-nav" role="navigation" aria-label="القائمة الرئيسية">
+  <div class="nav-wrap">
+    <div class="nav-logo">
+      <a href="../index.html" aria-label="الصفحة الرئيسية">
+        <img src="../images/LOGO.png" alt="أوتي كير">
+      </a>
+    </div>
+
+    <ul class="nav-menu" role="list">
+      <li><a href="../index.html">الرئيسية</a></li>
+      <li><a href="./screening.html">الفحص المبكر</a></li>
+      <li><a href="./resources.html">الموارد</a></li>
+      <li><a href="./progress.html">التقدم</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="./log.html" class="btn-ac btn-ac-primary">تسجيل الدخول</a>
+      <a href="./profile.html" aria-label="الملف الشخصي">
+        <img src="../images/child.jpg" class="nav-avatar" alt="الملف الشخصي">
+      </a>
+      <button type="button" class="nav-burger" id="navBurger" aria-expanded="false" aria-label="فتح القائمة">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile drawer -->
+<div class="nav-drawer" id="navDrawer" aria-hidden="true">
+  <a href="../index.html">الرئيسية</a>
+  <a href="./screening.html">الفحص المبكر</a>
+  <a href="./resources.html">الموارد</a>
+  <a href="./progress.html">التقدم</a>
+  <a href="./log.html" class="drawer-login">تسجيل الدخول</a>
+</div>
+
+<div class="container-fluid px-4">
+    <div class="row g-4">
+        <aside class="col-lg-3">
+            <div class="sidebar">
+                <a href="../Html/progress.html" class="menu">مواعيد العلاج</a>
+                <a href="../Html/communication.html" class="menu active">التواصل والتفاعل</a>
+                <a href="../Html/speech.html" class="menu">تطور الكلام</a>
+                <a href="../Html/audio.html" class="menu">الاستجابة للإشارات الصوتية</a>
+                <a href="../Html/emotions.html" class="menu">تمييز المشاعر</a>
+                <a href="../Html/meltdown.html" class="menu">متابعة النوبات</a>
+                <a href="../Html/learning.html" class="menu">مواد التعلم</a>
+            </div>
+        </aside>
+
+        <main class="col-lg-9">
+            <div class="row g-4 mb-4">
+                <div class="col-md-4"><div class="stat-card text-center">
+                    <div class="circle-progress" data-value="75"><span>75%</span></div>
+                    <h6 class="fw-bold">التواصل البصري</h6>
+                </div></div>
+                <div class="col-md-4"><div class="stat-card text-center">
+                    <div class="circle-progress" style="background: conic-gradient(#90cdf4 55%, #eee 0%)"><span>55%</span></div>
+                    <h6 class="fw-bold">التفاعل الاجتماعي</h6>
+                </div></div>
+                <div class="col-md-4"><div class="stat-card text-center">
+                    <div class="circle-progress" style="background: conic-gradient(#1a4971 85%, #eee 0%)"><span>85%</span></div>
+                    <h6 class="fw-bold">الاستجابة للأوامر</h6>
+                </div></div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-xl-7">
+                    <div class="stat-card">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="fw-bold m-0"><i class="fas fa-chart-bar me-2 text-primary"></i> ملخص التفاعل الأسبوعي</h5>
+                            <div class="d-flex gap-2">
+                                <span class="badge bg-primary-subtle text-primary px-2 py-1" style="font-size: 11px;">عالي</span>
+                                <span class="badge bg-info-subtle text-info px-2 py-1" style="font-size: 11px;">متوسط</span>
+                            </div>
+                        </div>
+
+                        <div class="chart-wrapper p-3 border rounded-4" style="background: #fafbfc; position: relative;">
+                            <div class="chart-container" style="border-bottom: 2px solid #e2e8f0; position: relative;">
+                                <div class="bar-group">
+                                    <div class="bar" style="height: 60%; background: linear-gradient(to top, #2b6cb0, #4299e1);" title="60%"></div>
+                                    <span class="mt-2 fw-bold text-muted small">س</span>
+                                </div>
+                                <div class="bar-group">
+                                    <div class="bar" style="height: 45%; background: linear-gradient(to top, #63b3ed, #90cdf4);" title="45%"></div>
+                                    <span class="mt-2 fw-bold text-muted small">ح</span>
+                                </div>
+                                <div class="bar-group">
+                                    <div class="bar" style="height: 75%; background: linear-gradient(to top, #2b6cb0, #4299e1);" title="75%"></div>
+                                    <span class="mt-2 fw-bold text-muted small">ن</span>
+                                </div>
+                                <div class="bar-group">
+                                    <div class="bar" style="height: 55%; background: linear-gradient(to top, #63b3ed, #90cdf4);" title="55%"></div>
+                                    <span class="mt-2 fw-bold text-muted small">ث</span>
+                                </div>
+                                <div class="bar-group">
+                                    <div class="bar" style="height: 85%; background: linear-gradient(to top, #2b6cb0, #4299e1);" title="85%"></div>
+                                    <span class="mt-2 fw-bold text-muted small">ر</span>
+                                </div>
+                                <div class="bar-group">
+                                    <div class="bar" style="height: 40%; background: linear-gradient(to top, #63b3ed, #90cdf4);" title="40%"></div>
+                                    <span class="mt-2 fw-bold text-muted small">خ</span>
+                                </div>
+                                <div class="bar-group">
+                                    <div class="bar" style="height: 90%; background: linear-gradient(to top, #1a4971, #2b6cb0);" title="90%"></div>
+                                    <span class="mt-2 fw-bold text-muted small">ج</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-5">
+                            <h5 class="fw-bold mb-3 d-flex align-items-center"><i class="fas fa-edit me-2 text-primary"></i> ملاحظات سلوكية</h5>
+                            <div class="position-relative">
+                                <textarea rows="4" class="form-control border-0 shadow-sm" style="background: #f8fafc; padding-right: 40px; border-radius:15px;" placeholder="دون ملاحظاتك اليوم..."></textarea>
+                                <i class="fas fa-pen-nib position-absolute text-muted" style="top: 15px; right: 15px;"></i>
+                            </div>
+                            <div class="text-end mt-3">
+                                <button class="btn-custom px-4">حفظ التقرير</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-5">
+                    <div class="stat-card">
+                        <h5 class="fw-bold mb-4"><i class="fas fa-trophy me-2 text-warning"></i> انجازات الأسبوع</h5>
+                        <div class="milestone-item"><span class="small fw-bold">الاستجابة عند نداء الاسم</span><select class="form-select w-auto"><option>تم الإنجاز</option><option>قيد الانتظار</option></select></div>
+                        <div class="milestone-item"><span class="small fw-bold">استخدام الإيماءات</span><select class="form-select w-auto"><option>قيد الانتظار</option><option>تم الإنجاز</option></select></div>
+                        <div class="milestone-item"><span class="small fw-bold">تبادل الأدوار</span><select class="form-select w-auto"><option>تم الإنجاز</option><option>قيد الانتظار</option></select></div>
+                        <div class="d-flex gap-2 mt-4">
+                            <button class="btn-custom w-100">إضافة</button>
+                            <button class="btn-custom btn-outline-primary bg-transparent text-primary border-2 w-100">تعديل</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('.circle-progress').forEach(circle => {
+        let val = circle.getAttribute('data-value');
+        if(val) circle.style.background = `conic-gradient(#2b6cb0 ${val}%, #eee 0%)`;
+    });
+</script>
+
+<script>
+  // ── Navbar hamburger ──
+  (function () {
+    var burger = document.getElementById('navBurger');
+    var drawer = document.getElementById('navDrawer');
+    if (!burger || !drawer) return;
+
+    function openDrawer() {
+      drawer.classList.add('is-open');
+      burger.classList.add('is-open');
+      burger.setAttribute('aria-expanded', 'true');
+      drawer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('is-open');
+      burger.classList.remove('is-open');
+      burger.setAttribute('aria-expanded', 'false');
+      drawer.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    burger.addEventListener('click', function () {
+      drawer.classList.contains('is-open') ? closeDrawer() : openDrawer();
+    });
+
+    document.addEventListener('click', function (e) {
+      if (drawer.classList.contains('is-open') &&
+          !drawer.contains(e.target) &&
+          !burger.contains(e.target)) {
+        closeDrawer();
+      }
+    });
+
+    drawer.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', closeDrawer);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeDrawer();
+    });
+  }());
+</script>
+
+</body>
+</html>

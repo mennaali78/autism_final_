@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puzzle Layout</title>
+<link rel="stylesheet" href="../css/توصيل الظل.css">
+<link rel="stylesheet" href="../css/all.min.css">
+ <link rel="stylesheet" href="../css/bootstrap.min.css">
+ 
+</head>
+<body>
+
+
+<section class="game-container ">
+
+<h2>وصل الفاكهه</h2>
+
+<div class="drag-items">
+
+<img src="../images/apple.jpg" id="apple" class="fruit" draggable="true">
+<img src="../images/banana.jpg" id="banana" class="fruit" draggable="true">
+<img src="../images/orange.jpg" id="orange" class="fruit" draggable="true">
+
+</div>
+
+<div class="drop-area">
+
+<div class="box" data-fruit="banana">🍌</div>
+<div class="box" data-fruit="apple">🍎</div>
+<div class="box" data-fruit="orange">🍊</div>
+
+</div>
+
+<p id="message"></p>
+
+<div class="score">
+Score: <span id="score">0</span>
+</div>
+
+</section>
+    <script src="../js/توصيل الظل.js"></script>
+</body>

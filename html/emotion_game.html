@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+      <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/shared.css">
+    <link rel="stylesheet" href="../css/meltdown.css">
+
+    <link rel="stylesheet" href="../css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- ═══════════════════════ NAVBAR ═══════════════════════ -->
+<nav class="auticare-nav" role="navigation" aria-label="القائمة الرئيسية">
+  <div class="nav-wrap">
+    <div class="nav-logo">
+      <a href="../index.html" aria-label="الصفحة الرئيسية">
+        <img src="../images/LOGO.png" alt="أوتي كير">
+      </a>
+    </div>
+
+    <ul class="nav-menu" role="list">
+      <li><a href="../index.html">الرئيسية</a></li>
+      <li><a href="./screening.html">الفحص المبكر</a></li>
+      <li><a href="./resources.html">الموارد</a></li>
+      <li><a href="./progress.html">التقدم</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="./log.html" class="btn-ac btn-ac-primary">تسجيل الدخول</a>
+      <a href="./profile.html" aria-label="الملف الشخصي">
+        <img src="../images/child.jpg" class="nav-avatar" alt="الملف الشخصي">
+      </a>
+      <button type="button" class="nav-burger" id="navBurger" aria-expanded="false" aria-label="فتح القائمة">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile drawer -->
+<div class="nav-drawer" id="navDrawer" aria-hidden="true">
+  <a href="../index.html">الرئيسية</a>
+  <a href="./screening.html">الفحص المبكر</a>
+  <a href="./resources.html">الموارد</a>
+  <a href="./progress.html">التقدم</a>
+  <a href="./log.html" class="drawer-login">تسجيل الدخول</a>
+</div>
+
+<!-- ================= CONTENT ================= -->
+
+
+
+<div class="container-fluid section-wrapper">
+
+<div class="row g-4">
+
+
+
+<!-- SIDEBAR -->
+
+ <aside class="sidebar">
+
+      <a href="../Html/progress.html" class="menu ">Therapy Appointments</a>
+
+    <a href="../HTml/communication.html" class="menu">Communications & Interactions</a>
+
+    <a href="../HTml/speech.html" class="menu">Speech Development</a>
+
+    <a href="../HTml/audio.html" class="menu">Response to Audio cues</a>
+
+    <a href="../HTml/emotions.html" class="menu">Identifying Emotions</a>
+
+    <a href="../HTml/meltdown.html" class="menu active">Meltdown Tracking</a>
+
+    <a href="../HTml/learning.html" class="menu ">Learning Materials</a>
+
+    </aside>
+
+
+
+
+
+<!-- MAIN CARD -->
+
+<div class="col-lg-6">
+
+<div class="main-card">
+
+
+
+<label>Location</label>
+
+<select class="form-select">
+
+<option>Home</option>
+
+<option>School</option>
+
+<option>Outside</option>
+
+</select>
+
+
+
+<label>Trigger Type</label>
+
+<select class="form-select">
+
+<option>Sensory Overload</option>
+
+<option>Noise</option>
+
+<option>Crowds</option>
+
+</select>
+
+
+
+<label>Intensity</label>
+
+<input type="range" min="1" max="10">
+
+
+
+<label>Duration</label>
+
+<select class="form-select">
+
+<option>5 min</option>
+
+<option>10 min</option>
+
+<option>20 min</option>
+
+</select>
+
+
+
+<div class="checkbox-group">
+
+<label><input type="checkbox"> Crying</label>
+
+<label><input type="checkbox"> Screaming</label>
+
+<label><input type="checkbox"> Throwing</label>
+
+<label><input type="checkbox"> Hitting</label>
+
+<label><input type="checkbox"> Rocking</label>
+
+<label><input type="checkbox"> Hiding</label>
+
+</div>
+
+
+
+<button class="log-btn">Log Meltdown</button>
+
+
+
+</div>
+
+</div>
+
+
+
+<!-- RIGHT PANEL -->
+
+<div class="col-lg-3">
+
+<div class="right-panel">
+
+
+
+<h5>September 2025</h5>
+
+
+
+<div class="calendar">
+
+<div class="calendar-day">1</div>
+
+<div class="calendar-day active">2</div>
+
+<div class="calendar-day">3</div>
+
+<div class="calendar-day">4</div>
+
+<div class="calendar-day">5</div>
+
+<div class="calendar-day">6</div>
+
+<div class="calendar-day">7</div>
+
+</div>
+
+
+
+<hr>
+
+
+
+<p>Average meltdowns</p>
+
+<div class="stat-number text-center">4/WK</div>
+
+
+
+<div class="trigger-title text-center">Triggers</div>
+
+<p class="text-center">3/10 Noise</p>
+
+<p class="text-center">6/10 Crowds</p>
+
+
+
+</div>
+
+</div>
+
+
+
+</div>
+
+</div>
+
+
+
+</body>
+
+</html>
+
+
+
+<div id="calendar" class="calendar-grid"></div>
+
+</div>
+
+</div>
+
+
+
+
+
+<script src="../js/meltdown.js"></script>
+
+<script>
+  // ── Navbar hamburger ──
+  (function () {
+    var burger = document.getElementById('navBurger');
+    var drawer = document.getElementById('navDrawer');
+    if (!burger || !drawer) return;
+
+    function openDrawer() {
+      drawer.classList.add('is-open');
+      burger.classList.add('is-open');
+      burger.setAttribute('aria-expanded', 'true');
+      drawer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('is-open');
+      burger.classList.remove('is-open');
+      burger.setAttribute('aria-expanded', 'false');
+      drawer.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    burger.addEventListener('click', function () {
+      drawer.classList.contains('is-open') ? closeDrawer() : openDrawer();
+    });
+
+    document.addEventListener('click', function (e) {
+      if (drawer.classList.contains('is-open') &&
+          !drawer.contains(e.target) &&
+          !burger.contains(e.target)) {
+        closeDrawer();
+      }
+    });
+
+    drawer.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', closeDrawer);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeDrawer();
+    });
+  }());
+</script>
+
+</body>
+
+</html>
+
+
+

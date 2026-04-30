@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الموارد ونظام الدعم</title>
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/resources.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            direction: rtl;
+            text-align: right;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* الناف بار (بدون تغيير في الهيكل) */
+        .nav {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+        }
+        .links ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .links ul li a:hover {
+            color: #2b6cb0;
+        }
+        .child-img {
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* المحتوى الرئيسي والمسافات */
+        .main-resources {
+            padding-top: 130px; /* مسافة كافية تحت الناف بار الثابت */
+            padding-bottom: 80px;
+        }
+
+        .main-heading {
+            margin-bottom: 60px;
+        }
+        .main-heading h1 {
+            color: #2b6cb0;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .main-heading p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* تنسيق العناوين والخط الأفقي */
+        .advice h4 {
+            color: #2b6cb0;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+        }
+        .advice h4::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 65px;
+            height: 4px;
+            background-color: #2b6cb0;
+            border-radius: 2px;
+        }
+
+        /* تنسيق الصناديق (البطاقات) */
+        .box1 {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 1px solid #eee;
+            padding: 30px !important;
+            display: flex;
+            flex-direction: column;
+        }
+        .box1:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .box1 h6 {
+            color: #2b6cb0;
+            font-weight: 700;
+            margin-bottom: 25px;
+            font-size: 1.15rem;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 15px;
+        }
+
+        /* الأيقونات والقوائم */
+        .box1 ul {
+            padding: 0;
+            list-style: none;
+            margin: 0;
+        }
+        .box1 ul li {
+            margin-bottom: 18px;
+            color: #555;
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .box1 i {
+            color: #2b6cb0 !important;
+            margin-left: 12px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* مسافات إضافية بين الأقسام */
+        .section-margin {
+            margin-top: 70px;
+        }
+
+        /* تحسين استجابة الموبايل */
+        @media (max-width: 768px) {
+            .main-resources {
+                padding-top: 150px;
+            }
+            .links {
+                display: none; /* إخفاء القائمة في الموبايل أو يمكن استبدالها بهامبرغر لاحقاً */
+            }
+            .box1 {
+                padding: 20px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav py-3 fixed-top bg-white">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="logo w-25">
+                <img src="../images/LOGO.png" class="w-100" alt="Logo"/>
+            </div>
+            <div class="links w-50 py-3">
+                <ul class="d-flex justify-content-around list-unstyled m-0">
+                    <li><a href="../index.html">الرئيسية</a></li>
+                    <li><a href="../Html/screening.html">الفحص المبكر</a></li>
+                    <li><a href="../Html/resources.html">الموارد</a></li>
+                    <li><a href="../Html/progress.html">التقدم</a></li>
+                </ul>
+            </div>
+            <div class="logo">
+                <a href="../Html/profile.html">
+                    <img src="../images/child.jpg" class="child-img" width="60" height="60" alt="Profile"/>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-resources">
+        <div class="container">
+            <div class="main-heading text-center">
+                <h1>الموارد ونظام الدعم</h1>
+                <p>مساعدة العائلات على التعلم، التواصل، والنمو معًا</p>
+            </div>
+
+            <div class="advice">
+                <h4>أنشطة وقت الجودة</h4>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="box1">
+                            <h6>أنشطة داخلية</h6>
+                            <ul>
+                                <li><i class="fa-solid fa-shapes"></i> صناديق الحواس</li>
+                                <li><i class="fa-solid fa-puzzle-piece"></i> علاج LEGO</li>
+                                <li><i class="fa-solid fa-palette"></i> مشاريع الفن والألوان</li>
+                                <li><i class="fa-solid fa-brain"></i> الألغاز</li>
+                                <li><i class="fa-solid fa-book-open"></i> القراءة</li>
+                                <li><i class="fa-solid fa-calculator"></i> الرياضيات السريعة</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="box1">
+                            <h6>أنشطة خارجية</h6>
+                            <ul>
+                                <li><i class="fa-solid fa-magnifying-glass"></i> صيد الكنز</li>
+                                <li><i class="fa-solid fa-sun"></i> أماكن صديقة للتوحد</li>
+                                <li><i class="fa-solid fa-child-reaching"></i> ألعاب الملاعب</li>
+                                <li><i class="fa-solid fa-pen-nib"></i> فن الطباشير</li>
+                                <li><i class="fa-solid fa-droplet"></i> معركة المياه</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="box1">
+                            <h6>أنشطة تعاونية</h6>
+                            <ul>
+                                <li><i class="fa-solid fa-masks-theater"></i> تمثيل العواطف</li>
+                                <li><i class="fa-solid fa-clapperboard"></i> سرد قصص مرئية</li>
+                                <li><i class="fa-solid fa-music"></i> اللعب بالموسيقى</li>
+                                <li><i class="fa-solid fa-cookie-bite"></i> إعداد الوجبات</li>
+                                <li><i class="fa-solid fa-chess-board"></i> ألعاب الطاولة</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="advice section-margin">
+                <h4>دعم الوالدين وفعاليات المجتمع</h4>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="box1">
+                            <h6>الفعاليات القادمة</h6>
+                            <ul>
+                                <li><i class="fa-regular fa-calendar-check"></i> ورشة التوعية بالتوحد</li>
+                                <li><i class="fa-regular fa-calendar-check"></i> ندوة تدريبية للوالدين</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="box1">
+                            <h6>جلسات الخبراء</h6>
+                            <ul>
+                                <li><i class="fa-solid fa-user-doctor"></i> أسئلة مع معالج السلوك</li>
+                                <li><i class="fa-solid fa-comments"></i> جلسة علاج نطق مباشرة</li>
+                                <li><i class="fa-solid fa-graduation-cap"></i> محادثات مع مستشار تربوي</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="box1">
+                            <h6>العلاج الصوتي</h6>
+                            <ul>
+                                <li><i class="fa-solid fa-water"></i> أمواج البحر</li>
+                                <li><i class="fa-solid fa-cloud-showers-heavy"></i> صوت المطر الطبيعي</li>
+                                <li><i class="fa-solid fa-stopwatch"></i> إيقاع الساعة المنتظم</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-margin pb-5">
+                <div class="row g-4">
+                    <div class="col-md-6 advice">
+                        <h4>وسائل التواصل</h4>
+                        <div class="box1">
+                            <ul>
+                                <li><i class="fa-solid fa-id-card"></i> بطاقات الفلاش التعليمية</li>
+                                <li><i class="fa-solid fa-display"></i> لوحة المشاعر الرقمية</li>
+                                <li><i class="fa-solid fa-hands-holding-child"></i> دليل اللعب مع الإخوة</li>
+                                <li><i class="fa-solid fa-users"></i> ألعاب المشاركة الاجتماعية</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6 advice">
+                        <h4>الأدوات التفاعلية</h4>
+                        <div class="box1">
+                            <ul>
+                                <li><i class="fa-solid fa-face-smile"></i> تعلم المشاعر عبر الصور</li>
+                                <li><i class="fa-solid fa-clone"></i> لعبة المطابقة التفاعلية</li>
+                                <li><i class="fa-solid fa-ear-listen"></i> نظام الإشارات الصوتية</li>
+                                <li><i class="fa-solid fa-layer-group"></i> تعلم الكلمات حسب الفئة</li>
+                                <li><i class="fa-solid fa-sliders"></i> مستوى صعوبة مخصص</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

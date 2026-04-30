@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قاموسي الأول - نسخة الصوت الخاص</title>
+    <link rel="stylesheet" href="../css/all.min.css">
+    <style>
+        /* إعدادات تضمن ظهور كل شيء في الشاشة */
+        * { box-sizing: border-box; }
+        
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-around; /* توزيع العناصر على كامل الشاشة */
+            height: 100vh;
+            overflow: hidden; /* يمنع ظهور شريط التمرير */
+        }
+
+        .counter {
+            font-size: 20px;
+            font-weight: bold;
+            color: #7f8c8d;
+            height: 30px;
+        }
+
+        /* تصغير الكارد قليلاً ليناسب كل الشاشات */
+        .card-container {
+            width: 90%;
+            max-width: 300px;
+            height: 60vh; /* يعتمد على طول الشاشة */
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            padding: 15px;
+            border-radius: 30px;
+            background: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid #fff;
+        }
+
+        .card img {
+            max-width: 90%;
+            max-height: 60%; /* تحديد الارتفاع لترك مساحة للنص */
+            object-fit: contain;
+        }
+
+        .card p {
+            font-size: 38px;
+            font-weight: bold;
+            margin: 15px 0 0;
+            color: #2c3e50;
+        }
+
+        .controls {
+            display: flex;
+            gap: 25px;
+            height: 100px;
+            align-items: center;
+        }
+
+        .btn-action {
+            width: 75px;
+            height: 75px;
+            border: none;
+            border-radius: 50%;
+            font-size: 30px;
+            cursor: pointer;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.1s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-next { background-color: #2ecc71; box-shadow: 0 6px 0 #27ae60; }
+        .btn-clap { background-color: #3498db; box-shadow: 0 6px 0 #2980b9; }
+
+        .btn-action:active {
+            box-shadow: 0 2px 0;
+            transform: translateY(4px);
+        }
+
+        .fa-arrow-left { transform: scaleX(-1); }
+
+        /* أنيميشن ناعم */
+        .swap { animation: swapAnim 0.4s ease-out; }
+        @keyframes swapAnim {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="clapSound" src="../Audios/clapping_audio.wav"></audio>
+
+    <div class="counter" id="counter">1 / 16</div>
+
+    <div class="card-container" onclick="speakCurrentWord()">
+        <div id="gameCard" class="card">
+            <img id="wordImage" src="../images/معلقه.jpg" alt="كلمة">
+            <p id="wordText">مِلْعَقَة</p>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="btn-action btn-clap" onclick="playClap()">
+            <i class="fas fa-hands-clapping"></i>
+        </button>
+
+        <button class="btn-action btn-next" onclick="nextLesson()">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+    </div>
+
+    <script>
+        const lessons = [
+            { text: "مِلْعَقَة", image: "../images/معلقه.jpg" },
+            { text: "شَوْكَة", image: "../images/شوكه.jpg" },
+            { text: "طَبَق", image: "../images/طبق.jpg" },
+            { text: "كُوب", image: "../images/كوب.jpg" },
+            { text: "مُشْط", image: "../images/مشط.jpg" },
+            { text: "فُرْشَاة أَسْنَان", image: "../images/فرشاه اسنان.jpg" },
+            { text: "مِفْتَاح", image: "../images/مفتاح.png" },
+            { text: "مِقَصّ", image: "../images/مقص.webp" },
+            { text: "سُبْحَة", image: "../images/سبحه.webp" },
+            { text: "سَرِير", image: "../images/سرير.jpg" },
+            { text: "قَلَم", image: "../images/قلم.png" },
+            { text: "كِتَاب", image: "../images/كتاب.png" },
+            { text: "مِقْلَمَة", image: "../images/مقلمه.jpg" },
+            { text: "شَنْطَة", image: "../images/شنطه.jpg" },
+            { text: "توكه", image: "../images/توكه.jpg" },
+            { text: "مروحه", image: "../images/مروحه.webp" }
+        ];
+
+        let currentIndex = 0;
+
+        function speakCurrentWord() {
+            window.speechSynthesis.cancel();
+            let speech = new SpeechSynthesisUtterance(lessons[currentIndex].text);
+            speech.lang = "ar-SA";
+            speech.rate = 0.7;
+            window.speechSynthesis.speak(speech);
+        }
+
+        // وظيفة التصفيق باستخدام ملفكِ الخاص
+function playClap() {
+    const audio = document.getElementById('clapSound'); // تأكدي أن الـ ID مطابق للـ HTML
+    
+    if (audio) {
+        const startTime = 0; 
+        const endTime = 4; 
+
+        audio.currentTime = startTime; 
+        audio.play();
+
+        const checkTime = setInterval(() => {
+            if (audio.currentTime >= endTime) {
+                audio.pause();
+                audio.currentTime = startTime; 
+                clearInterval(checkTime);
+            }
+        }, 10);
+    }
+
+    // التأثير البصري للكارد
+    const card = document.getElementById('gameCard');
+    if (card) {
+        card.style.borderColor = "#f1c40f";
+        setTimeout(() => { card.style.borderColor = "#fff"; }, 500);
+    }
+} // <--- تأكدي من وجود هذا القوس لإغلاق دالة التصفيق
+
+function nextLesson() {
+    currentIndex++;
+    if (currentIndex >= lessons.length) {
+        currentIndex = 0; // العودة للبداية
+    }
+    
+    // تحديث الصورة والنص
+    const card = document.getElementById('gameCard');
+    const img = document.getElementById('wordImage');
+    const text = document.getElementById('wordText');
+    const counter = document.getElementById('counter');
+
+    // إضافة أنيميشن بسيط عند التبديل
+    card.classList.remove('swap');
+    void card.offsetWidth; 
+    card.classList.add('swap');
+
+    img.src = lessons[currentIndex].image;
+    text.innerText = lessons[currentIndex].text;
+    counter.innerText = `${currentIndex + 1} / ${lessons.length}`;
+
+    // نطق الكلمة الجديدة تلقائياً
+    setTimeout(speakCurrentWord, 400);
+}
+            currentIndex++;
+            if (currentIndex >= lessons.length) currentIndex = 0;
+            
+            const card = document.getElementById('gameCard');
+            const img = document.getElementById('wordImage');
+            const text = document.getElementById('wordText');
+            const counter = document.getElementById('counter');
+
+            card.classList.remove('swap');
+            void card.offsetWidth; 
+            card.classList.add('swap');
+
+            img.src = lessons[currentIndex].image;
+            text.innerText = lessons[currentIndex].text;
+            counter.innerText = `${currentIndex + 1} / ${lessons.length}`;
+
+            setTimeout(speakCurrentWord, 400);
+        
+
+        window.onload = () => { setTimeout(speakCurrentWord, 500); };
+    </script>
+</body>
+</html>
+

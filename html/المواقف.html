@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة التعليم التفاعلية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6C5CE7;
+            --secondary: #A29BFE;
+            --success: #00B894;
+            --bg: #F4F7FC;
+            --text: #2D3436;
+            --accent: #FF7675;
+        }
+
+        * { box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+
+        body {
+            background-color: var(--bg);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /* تغيير من height لضمان استيعاب المحتوى */
+            padding: 20px;
+        }
+
+        .main-app {
+            background: white;
+            width: 100%;
+            max-width: 1000px;
+            /* أزلت الارتفاع الثابت ليكون مرناً */
+            min-height: 600px;
+            border-radius: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            padding: 30px;
+            position: relative;
+            border: 8px solid #FFF;
+        }
+
+        .header-ui {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        .progress-wrapper {
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .progress-container {
+            height: 12px;
+            background: #E0E6ED;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        #progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.5s ease;
+        }
+
+        .game-canvas {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #FDFDFF;
+            border-radius: 30px;
+            padding: 20px;
+            border: 2px dashed #EDF2F7;
+            gap: 40px;
+            flex-wrap: wrap; /* لضمان نزول العناصر تحت بعضها في الشاشات الصغيرة */
+        }
+
+        /* حاويات الصور المحسنة */
+        .box-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .target-box, .item-box {
+            width: 280px; /* تقليل العرض قليلاً للتناسب */
+            height: 280px;
+            background: white;
+            border-radius: 35px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .target-box { border: 4px solid #F1F2F6; }
+        .target-box.drag-over { border-color: var(--primary); background: #F4F2FF; transform: scale(1.03); }
+        .target-box.correct { border-color: var(--success); background: #E6FFF9; }
+
+        .item-box { cursor: grab; border: 1px solid #F1F2F6; }
+        .item-box:active { cursor: grabbing; }
+
+        .game-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            pointer-events: none; /* لمنع تداخل سحب الصورة مع سحب الكونتينر */
+        }
+
+        h1 { font-size: 22px; color: var(--text); margin: 0; }
+        
+        .audio-btn {
+            background: var(--accent);
+            border: none;
+            width: 55px;
+            height: 55px;
+            border-radius: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 15px rgba(255, 118, 117, 0.2);
+            flex-shrink: 0;
+        }
+
+        .success-star {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 120px;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+
+        /* موبايل */
+        @media (max-width: 768px) {
+            .target-box, .item-box { width: 220px; height: 220px; }
+            h1 { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-app">
+    <div class="header-ui">
+        <button class="audio-btn" onclick="speakTask()">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        </button>
+        <div class="progress-wrapper">
+            <h1 id="title-text">تحميل اللعبة...</h1>
+            <div class="progress-container"><div id="progress-bar"></div></div>
+        </div>
+    </div>
+
+    <div class="game-canvas">
+        <div class="box-container">
+            <div class="target-box" id="dropZone">
+                <div id="target-image-container"></div>
+            </div>
+            <p id="target-label" style="color: var(--primary); font-weight: bold; font-size: 18px; margin: 0;"></p>
+        </div>
+
+        <div class="box-container">
+            <div class="item-box animate-float" id="dragItem" draggable="true">
+                <div id="item-image-container"></div>
+            </div>
+            <p style="color: #A0AEC0; font-weight: bold; margin: 0;">اسحبني</p>
+        </div>
+    </div>
+
+    <div class="success-star" id="star">🌟</div>
+</div>
+
+<audio id="clapSound" src="https://www.soundjay.com/human/sounds/applause-01.mp3"></audio>
+
+<script>
+    // تأكدي من وجود الصور في نفس المجلد
+    const levels = [
+        { q: "أين نضع المفتاح؟", item: "../images/مفتاح.png", target: "../images/باب.jpg", speak: "ضع المفتاح في الباب", label: "الباب" },
+        { q: "أين نضع الملابس؟", item: "../images/قميص.jpg", target: "../images/دولاب.webp", speak: "ضع القميص في الدولاب", label: "الدولاب" },
+        { q: "أين نضع القمامة؟", item: "../images/قمامه.jpg", target: "../images/سلة.jpg", speak: "ارمي المخلفات في السلة", label: "سلة المهملات" },
+        { q: "أين نضع الحليب؟", item: "../images/لبن.jpg", target: "../images/ثلاجة.png", speak: "ضع الحليب في الثلاجة", label: "الثلاجة" },
+        { q: "أين نضع الكتاب؟", item: "../images/كتاب.png", target: "../images/مكتبه.jpg", speak: "ضع الكتاب على الرف", label: "الرف" },
+        { q: "أين نضع الملعقة؟", item: "../images/معلقه.jpg", target: "../images/طبق.jpg", speak: "ضع الملعقة في الطبق", label: "الطبق" },
+        { q: "أين نضع السيارة؟", item: "../images/car.png", target: "../images/جراج.jpg", speak: "ضع السيارة في الجراج", label: "الجراج" },
+        { q: "أين نضع اللعبة؟", item: "../images/لعبه.jpg", target: "../images/صندوق لعب.jpg", speak: "ضع اللعبة في الصندوق", label: "الصندوق" },
+        { q: "أين نضع الجورب؟", item: "../images/جورب.jpg", target: "../images/قدم.jpg", speak: "البس الشراب في قدمك", label: "القدم" },
+        { q: "أين نضع الوردة؟", item: "../images/ورده.jpg", target: "../images/فازة.jpg", speak: "ضع الوردة في الفازة", label: "الفازة" }
+    ];
+
+    let currentLevel = 0;
+    const dragItem = document.getElementById('dragItem');
+    const dropZone = document.getElementById('dropZone');
+    const progressBar = document.getElementById('progress-bar');
+    const titleText = document.getElementById('title-text');
+    const targetLabel = document.getElementById('target-label');
+    const star = document.getElementById('star');
+
+    function initLevel() {
+        if (currentLevel >= levels.length) {
+            titleText.innerText = "أنت رائع! انتهت اللعبة 🎉";
+            document.querySelector('.game-canvas').innerHTML = "<h1 style='font-size: 80px;'>🏆</h1>";
+            return;
+        }
+
+        const lv = levels[currentLevel];
+        titleText.innerText = lv.q;
+        targetLabel.innerText = lv.label;
+        
+        document.getElementById('item-image-container').innerHTML = `<img src="${lv.item}" class="game-image">`;
+        document.getElementById('target-image-container').innerHTML = `<img src="${lv.target}" class="game-image">`;
+        
+        dragItem.style.display = 'flex';
+        dropZone.className = 'target-box';
+        progressBar.style.width = ((currentLevel + 1) / levels.length) * 100 + "%";
+        
+        setTimeout(speakTask, 500);
+    }
+
+    function speakTask() {
+        window.speechSynthesis.cancel();
+        const msg = new SpeechSynthesisUtterance(levels[currentLevel].speak);
+        msg.lang = 'ar-SA';
+        window.speechSynthesis.speak(msg);
+    }
+
+    dragItem.ondragstart = (e) => {
+        dragItem.style.opacity = '0.5';
+        dragItem.classList.remove('animate-float');
+    };
+
+    dragItem.ondragend = () => {
+        dragItem.style.opacity = '1';
+        dragItem.classList.add('animate-float');
+    };
+
+    dropZone.ondragover = (e) => {
+        e.preventDefault();
+        dropZone.classList.add('drag-over');
+    };
+
+    dropZone.ondragleave = () => dropZone.classList.remove('drag-over');
+
+    dropZone.ondrop = (e) => {
+        e.preventDefault();
+        handleCorrect();
+    };
+
+    function handleCorrect() {
+        document.getElementById('clapSound').play();
+        dropZone.classList.replace('drag-over', 'correct');
+        dragItem.style.display = 'none';
+        
+        star.style.transform = 'translate(-50%, -50%) scale(1)';
+        star.style.opacity = '1';
+
+        setTimeout(() => {
+            star.style.transform = 'translate(-50%, -50%) scale(0)';
+            star.style.opacity = '0';
+            currentLevel++;
+            initLevel();
+        }, 2000);
+    }
+
+    initLevel();
+</script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>نظام تقييم التوحد الشامل (M-CHAT / CARS / GARS)</title>
+      <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/shared.css">
+    <style>
+        body { font-family: 'Arial', sans-serif; background: #f4f7f6; padding: 20px; color: #333; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 25px; border-radius: 15px; shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .header { text-align: center; border-bottom: 2px solid #3498db; margin-bottom: 20px; margin-top: 25%; padding-bottom: 10px; }
+        .tool-info { font-size: 0.9em; color: #7f8c8d; margin-bottom: 20px; background: #ecf0f1; padding: 10px; border-radius: 5px; }
+        .question-box { background: #fff; border-right: 5px solid #3498db; padding: 15px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        select, button { padding: 10px; border-radius: 5px; border: 1px solid #ddd; }
+        .options { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+        .opt-btn { cursor: pointer; border: 1px solid #3498db; background: white; padding: 8px 15px; transition: 0.3s; }
+        .opt-btn.active { background: #3498db; color: white; }
+        #result { margin-top: 30px; padding: 20px; border-radius: 10px; display: none; text-align: right; }
+        .high { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .med { background: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+        .low { background: #d4edda; color: #155724; border: 1px solid #c3e6cb;
+         }
+           .nav{
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .links ul li a{
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .links ul li a:hover{
+            color: #3498db;
+        }
+
+    </style>
+</head>
+<body>
+
+      <!-- ═══════════════════════ NAVBAR ═══════════════════════ -->
+<nav class="auticare-nav" role="navigation" aria-label="القائمة الرئيسية">
+  <div class="nav-wrap">
+    <div class="nav-logo">
+      <a href="../index.html" aria-label="الصفحة الرئيسية">
+        <img src="../images/LOGO.png" alt="أوتي كير">
+      </a>
+    </div>
+
+    <ul class="nav-menu" role="list">
+      <li><a href="../index.html">الرئيسية</a></li>
+      <li><a href="./screening.html">الفحص المبكر</a></li>
+      <li><a href="./resources.html">الموارد</a></li>
+      <li><a href="./progress.html">التقدم</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="./log.html" class="btn-ac btn-ac-primary">تسجيل الدخول</a>
+      <a href="./profile.html" aria-label="الملف الشخصي">
+        <img src="../images/child.jpg" class="nav-avatar" alt="الملف الشخصي">
+      </a>
+      <button type="button" class="nav-burger" id="navBurger" aria-expanded="false" aria-label="فتح القائمة">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile drawer -->
+<div class="nav-drawer" id="navDrawer" aria-hidden="true">
+  <a href="../index.html">الرئيسية</a>
+  <a href="./screening.html">الفحص المبكر</a>
+  <a href="./resources.html">الموارد</a>
+  <a href="./progress.html">التقدم</a>
+  <a href="./log.html" class="drawer-login">تسجيل الدخول</a>
+</div>
+
+<div class="container">
+    <div class="header">
+        <h1>التقييم الفني لاضطراب طيف التوحد</h1>
+        <p>بناءً على معايير DSM-5 وأدوات القياس العالمية</p>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+        <label>اختر عمر الطفل الحالي:</label>
+        <select id="ageSelector" onchange="initTest()">
+            <option value="">-- اختر --</option>
+            <option value="mchat">من 16 شهر إلى 30 شهر (M-CHAT)</option>
+            <option value="cars">من 2 سنة إلى 6 سنوات (CARS/GARS)</option>
+            <option value="gars">أكبر من 6 سنوات (GARS-3)</option>
+        </select>
+    </div>
+
+    <div id="toolDescription" class="tool-info">يرجى اختيار العمر للبدء...</div>
+    <div id="quizArea"></div>
+    <button id="submitBtn" style="display:none; width: 100%; background: #2ecc71; color: white; font-size: 18px; margin-top: 20px;" onclick="processResult()">استخراج التقرير الفني</button>
+    <div id="result"></div>
+</div>
+
+<script>
+const tests = {
+    mchat: {
+        name: "مقياس M-CHAT-R (الاكتشاف المبكر)",
+        questions: [
+            "إذا أشرت إلى شيء ما في الغرفة، هل ينظر طفلك إليه؟",
+            "هل سبق لك أن تساءلت عما إذا كان طفلك يعاني من ضعف السمع؟",
+            "هل يلعب طفلك ألعاب التظاهر (مثلاً يتظاهر بالشرب من كوب فارغ)؟",
+            "هل يتسلق طفلك الأشياء (مثل الأثاث)؟",
+            "هل يقوم طفلك بحركات غير عادية بأصابعه بالقرب من عينيه؟",
+            "هل يشير طفلك بإصبعه لطلب شيء ما أو للحصول على مساعدة؟"
+        ],
+        type: "binary" // نعم أو لا
+    },
+    cars: {
+        name: "مقياس CARS المعدل (تقدير الشدة)",
+        questions: [
+            "التواصل البصري والاستجابة الاجتماعية (الاندماج مع الآخرين)",
+            "التقليد (تقليد الأصوات، الكلمات، أو الحركات الجسدية)",
+            "الاستجابة العاطفية (الملاءمة مع الموقف، الضحك أو البكاء بلا سبب)",
+            "استخدام الجسم (التناسق الحركي، القفز، الرفرفة، الدوران)",
+            "استخدام الأشياء واللعب (الارتباط بجمادات أو اللعب بطريقة نمطية)",
+            "التكيف مع التغيير (مقاومة تغيير الروتين أو الانتقال بين الأنشطة)"
+        ],
+        type: "scale" // 1 إلى 4
+    }
+};
+
+let currentTest = "";
+let scores = [];
+
+function initTest() {
+    const val = document.getElementById("ageSelector").value;
+    const area = document.getElementById("quizArea");
+    const info = document.getElementById("toolDescription");
+    currentTest = val;
+    area.innerHTML = "";
+    scores = [];
+
+    if (!val) return;
+
+    const test = tests[val === 'mchat' ? 'mchat' : 'cars'];
+    info.innerHTML = `<strong>الأداة المستخدمة:</strong> ${test.name}<br>يرجى اختيار الإجابة الأكثر دقة لوصف حالة الطفل خلال الأشهر الستة الماضية.`;
+
+    test.questions.forEach((q, i) => {
+        scores[i] = 0;
+        let optionsHtml = "";
+        
+        if (test.type === "binary") {
+            optionsHtml = `
+                <div class="options">
+                    <button class="opt-btn" onclick="setScore(${i}, 1, this)">نعم</button>
+                    <button class="opt-btn" onclick="setScore(${i}, 0, this)">لا</button>
+                </div>`;
+        } else {
+            optionsHtml = `
+                <div class="options">
+                    <button class="opt-btn" onclick="setScore(${i}, 1, this)">طبيعي</button>
+                    <button class="opt-btn" onclick="setScore(${i}, 2, this)">بسيط</button>
+                    <button class="opt-btn" onclick="setScore(${i}, 3, this)">متوسط</button>
+                    <button class="opt-btn" onclick="setScore(${i}, 4, this)">شديد</button>
+                </div>`;
+        }
+
+        area.innerHTML += `<div class="question-box"><p>${i+1}. ${q}</p>${optionsHtml}</div>`;
+    });
+    document.getElementById("submitBtn").style.display = "block";
+}
+
+function setScore(qIdx, val, btn) {
+    scores[qIdx] = val;
+    const parent = btn.parentElement;
+    Array.from(parent.children).forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+}
+
+function processResult() {
+    const total = scores.reduce((a, b) => a + b, 0);
+    const resDiv = document.getElementById("result");
+    resDiv.style.display = "block";
+    let level = "";
+    let dsm = "";
+
+    if (currentTest === 'mchat') {
+        if (total >= 3) { level = "خطورة مرتفعة"; resDiv.className = "high"; dsm = "يظهر الطفل علامات واضحة تستدعي تدخلاً فورياً."; }
+        else { level = "خطورة منخفضة"; resDiv.className = "low"; dsm = "النمو ضمن الإطار الطبيعي حالياً."; }
+    } else {
+        if (total <= 10) { level = "توحد بسيط (المستوى 1)"; resDiv.className = "low"; dsm = "يحتاج لدعم بسيط في التواصل الاجتماعي."; }
+        else if (total <= 18) { level = "توحد متوسط (المستوى 2)"; resDiv.className = "med"; dsm = "يحتاج لدعم جوهري (اضطراب لغوي وسلوكي واضح)."; }
+        else { level = "توحد شديد (المستوى 3)"; resDiv.className = "high"; dsm = "يحتاج لدعم جوهري جداً (عزلة اجتماعية كاملة وسلوكيات نمطية حادة)."; }
+    }
+
+    resDiv.innerHTML = `
+        <h2>النتيجة النهائية: ${level}</h2>
+        <p><strong>بناءً على DSM-5:</strong> ${dsm}</p>
+        <hr>
+        <p>مجموع النقاط المحققة: ${total}</p>
+        <small>* ملاحظة: CARS و GARS يتطلبان فحصاً من أخصائي للحصول على درجة قطعية.</small>
+    `;
+    window.scrollTo(0, document.body.scrollHeight);
+}
+</script>
+
+<script>
+  // ── Navbar hamburger ──
+  (function () {
+    var burger = document.getElementById('navBurger');
+    var drawer = document.getElementById('navDrawer');
+    if (!burger || !drawer) return;
+
+    function openDrawer() {
+      drawer.classList.add('is-open');
+      burger.classList.add('is-open');
+      burger.setAttribute('aria-expanded', 'true');
+      drawer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('is-open');
+      burger.classList.remove('is-open');
+      burger.setAttribute('aria-expanded', 'false');
+      drawer.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    burger.addEventListener('click', function () {
+      drawer.classList.contains('is-open') ? closeDrawer() : openDrawer();
+    });
+
+    document.addEventListener('click', function (e) {
+      if (drawer.classList.contains('is-open') &&
+          !drawer.contains(e.target) &&
+          !burger.contains(e.target)) {
+        closeDrawer();
+      }
+    });
+
+    drawer.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', closeDrawer);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeDrawer();
+    });
+  }());
+</script>
+
+</body>
+</html>

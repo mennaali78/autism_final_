@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إنشاء حساب جديد — أوتي كير</title>
+
+  <link rel="stylesheet" href="../css/shared.css">
+  <link rel="stylesheet" href="../css/log.css"> <link rel="stylesheet" href="../css/all.min.css">
+</head>
+<body class="login-body">
+
+<div class="login-page">
+
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+
+  <div class="login-card" role="main">
+
+    <div class="login-logo">
+      <a href="../index.html" aria-label="العودة للرئيسية">
+        <img src="../images/LOGO.png" alt="أوتي كير">
+      </a>
+    </div>
+
+    <h1 class="login-title">إنشاء حساب جديد</h1>
+    <p class="login-subtitle">انضم إلينا لتبدأ رحلة طفلك المتميزة</p>
+
+    <div class="social-login" role="group" aria-label="إنشاء حساب عبر منصات أخرى">
+      <button type="button" class="social-btn">
+        <i class="fab fa-google" aria-hidden="true"></i>
+        <span>Google</span>
+      </button>
+      <button type="button" class="social-btn">
+        <i class="fab fa-facebook-f" aria-hidden="true"></i>
+        <span>Facebook</span>
+      </button>
+    </div>
+
+    <div class="login-divider" role="separator"><span>أو</span></div>
+
+    <form class="login-form" id="signupForm" novalidate>
+
+      <div class="form-group">
+        <label for="userName">الاسم الكامل</label>
+        <div class="input-wrap">
+          <i class="fas fa-user" aria-hidden="true"></i>
+          <input type="text" id="userName" name="name"
+                 placeholder="أدخل اسمك الكامل"
+                 autocomplete="name" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="loginEmail">البريد الإلكتروني</label>
+        <div class="input-wrap">
+          <i class="fas fa-envelope" aria-hidden="true"></i>
+          <input type="email" id="loginEmail" name="email"
+                 placeholder="example@email.com"
+                 autocomplete="email" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="loginPassword">كلمة المرور</label>
+        <div class="input-wrap">
+          <i class="fas fa-lock" aria-hidden="true"></i>
+          <input type="password" id="loginPassword" name="password"
+                 placeholder="••••••••"
+                 autocomplete="new-password" required>
+          <button type="button" class="pass-toggle" id="passToggle" aria-label="إظهار كلمة المرور">
+            <i class="fas fa-eye" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">تأكيد كلمة المرور</label>
+        <div class="input-wrap">
+          <i class="fas fa-check-double" aria-hidden="true"></i>
+          <input type="password" id="confirmPassword" name="confirm_password"
+                 placeholder="••••••••"
+                 autocomplete="new-password" required>
+        </div>
+      </div>
+
+      <div class="form-extras">
+        <label class="remember-me">
+          <input type="checkbox" id="termsAgree" required>
+          <span>أوافق على <a href="#" class="forgot-link">الشروط والأحكام</a></span>
+        </label>
+      </div>
+
+      <button type="submit" class="btn-login">إنشاء الحساب</button>
+
+    </form>
+
+    <p class="signup-prompt">
+      لديك حساب بالفعل؟
+      <a href="../html/log.html">تسجيل الدخول</a>
+    </p>
+
+  </div>
+</div>
+
+<script>
+  // التبديل بين إظهار وإخفاء كلمة المرور
+  (function () {
+    var toggle = document.getElementById('passToggle');
+    var input  = document.getElementById('loginPassword');
+    var confirmInput = document.getElementById('confirmPassword');
+    
+    if (!toggle || !input) return;
+    
+    toggle.addEventListener('click', function () {
+      var isText = input.type === 'text';
+      input.type = isText ? 'password' : 'text';
+      confirmInput.type = isText ? 'password' : 'text'; // تغيير النوع للحقلين معاً
+      
+      toggle.querySelector('i').className = isText ? 'fas fa-eye' : 'fas fa-eye-slash';
+      toggle.setAttribute('aria-label', isText ? 'إظهار كلمة المرور' : 'إخفاء كلمة المرور');
+    });
+  }());
+</script>
+
+</body>
+</html>

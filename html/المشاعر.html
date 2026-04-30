@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المشاعر - قاموسي الأول</title>
+    <link rel="stylesheet" href="../css/all.min.css">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #fdf2e9; /* لون دافئ يبعث على الراحة */
+            margin: 0;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-around; 
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .counter {
+            font-size: 20px;
+            font-weight: bold;
+            color: #e67e22;
+            height: 30px;
+        }
+
+        .card-container {
+            width: 90%;
+            max-width: 320px;
+            height: 55vh; 
+            cursor: pointer;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            border-radius: 35px;
+            background: white;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 5px solid #fff;
+            transition: transform 0.2s ease;
+        }
+
+        .card img {
+            max-width: 90%;
+            max-height: 65%;
+            object-fit: contain;
+        }
+
+        .card p {
+            font-size: 42px;
+            font-weight: bold;
+            margin: 15px 0 0;
+            color: #2c3e50;
+        }
+
+        .controls {
+            display: flex;
+            gap: 30px;
+            height: 100px;
+            align-items: center;
+        }
+
+        .btn-action {
+            width: 80px;
+            height: 80px;
+            border: none;
+            border-radius: 50%;
+            font-size: 35px;
+            cursor: pointer;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.1s;
+        }
+
+        .btn-next { background-color: #2ecc71; box-shadow: 0 6px 0 #27ae60; }
+        .btn-clap { background-color: #3498db; box-shadow: 0 6px 0 #2980b9; }
+
+        .btn-action:active {
+            box-shadow: 0 2px 0;
+            transform: translateY(4px);
+        }
+
+        .fa-arrow-left { transform: scaleX(-1); }
+
+        /* أنيميشن تدرج ناعم للمشاعر */
+        .swap { animation: fadeInScale 0.5s ease-in-out; }
+        @keyframes fadeInScale {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="clapping_audio" src="../Audios/clapping_audio.wav"></audio>
+
+    <div class="counter" id="counter">1 / 6</div>
+
+    <div class="card-container" onclick="speakCurrentWord()">
+        <div id="gameCard" class="card">
+            <img id="wordImage" src="../images/سعيد.jpg" alt="شعور">
+            <p id="wordText">فَرْحَان</p>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="btn-action btn-clap" onclick="playClap()">
+            <i class="fas fa-hands-clapping"></i>
+        </button>
+
+        <button class="btn-action btn-next" onclick="nextLesson()">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+    </div>
+
+    <script>
+        const lessons = [
+            { text: "فَرْحَان", image: "../images/سعيد.jpg" },
+            { text: "زَعْلَان", image: "../images/حزين.jpg" },
+            { text: "نَعْسَان", image: "../images/نائم.jpg" },
+            { text: "تَعْبَان", image: "../images/تعب.jpg" },
+            { text: "خَائِف", image: "../images/خائف.jpg" },
+            { text: "جَوْعَان", image: "../images/جائع.jpg" }
+        ];
+
+        let currentIndex = 0;
+
+        function speakCurrentWord() {
+            window.speechSynthesis.cancel();
+            let speech = new SpeechSynthesisUtterance(lessons[currentIndex].text);
+            speech.lang = "ar-SA";
+            speech.rate = 0.7;
+            window.speechSynthesis.speak(speech);
+        }
+
+        function playClap() {
+            const audio = document.getElementById('clapping_audio');
+            if (audio) {
+                audio.currentTime = 0;
+                audio.play();
+                const checkTime = setInterval(() => {
+                    if (audio.currentTime >= 4) { // إيقاف بعد 4 ثواني
+                        audio.pause();
+                        clearInterval(checkTime);
+                    }
+                }, 10);
+            }
+            const card = document.getElementById('gameCard');
+            card.style.borderColor = "#f1c40f";
+            setTimeout(() => { card.style.borderColor = "#fff"; }, 500);
+        }
+
+        function nextLesson() {
+            currentIndex++;
+            if (currentIndex >= lessons.length) currentIndex = 0;
+            
+            const card = document.getElementById('gameCard');
+            const img = document.getElementById('wordImage');
+            const text = document.getElementById('wordText');
+            const counter = document.getElementById('counter');
+
+            card.classList.remove('swap');
+            void card.offsetWidth; 
+            card.classList.add('swap');
+
+            img.src = lessons[currentIndex].image;
+            text.innerText = lessons[currentIndex].text;
+            counter.innerText = `${currentIndex + 1} / ${lessons.length}`;
+
+            setTimeout(speakCurrentWord, 400);
+        }
+
+        window.onload = () => { setTimeout(speakCurrentWord, 500); };
+    </script>
+</body>
+</html>

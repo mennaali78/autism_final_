@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مواعيد العلاج والتقدم - أوتي كير</title>
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/shared.css">
+    <link rel="stylesheet" href="../css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-blue: #2b6cb0;
+            --bg-light-blue: #eaf2fb;
+            --sidebar-hover: #dce6f5;
+            --text-dark: #333;
+            --accent-purple: #6c63ff;
+            --gray-light: #f8fafc;
+        }
+
+        body {
+            direction: rtl;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding-top: var(--nav-h);
+        }
+
+        /* ==== Sidebar (التصميم الأزرق المعتمد) ==== */
+        .sidebar {
+            background: var(--bg-light-blue);
+            padding: 20px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            height: fit-content;
+        }
+
+        .menu {
+            padding: 12px 15px;
+            border-radius: 15px;
+            background: var(--sidebar-hover);
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: 0.3s;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .menu:hover { background: #c8dbf3; color: var(--primary-blue); }
+        .menu.active { background: var(--primary-blue); color: white !important; }
+
+        /* ==== Professional Calendar Card ==== */
+        .calendar-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .btn-nav-cal {
+            background: var(--sidebar-hover);
+            border: none;
+            color: var(--primary-blue);
+            width: 35px;
+            height: 35px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+        .btn-nav-cal:hover { background: var(--primary-blue); color: white; }
+
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            text-align: center;
+        }
+
+        .day-label { font-weight: bold; color: #a0aec0; font-size: 13px; padding-bottom: 10px; }
+
+        .day-cell {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+            border: 1px solid #f7fafc;
+            background: #fff;
+            font-size: 14px;
+        }
+        .day-cell:hover { background: var(--bg-light-blue); color: var(--primary-blue); transform: translateY(-2px); }
+        .day-cell.active { 
+            background: var(--primary-blue) !important; 
+            color: white !important; 
+            box-shadow: 0 4px 10px rgba(43, 108, 176, 0.3); 
+        }
+        .day-cell.has-event { position: relative; }
+        .day-cell.has-event::after {
+            content: "";
+            position: absolute;
+            bottom: 5px;
+            width: 5px;
+            height: 5px;
+            background: var(--accent-purple);
+            border-radius: 50%;
+        }
+
+        /* ==== Appointment Cards ==== */
+        .appointment-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 15px;
+            border: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+        .appointment-card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+
+        .doctor-img {
+            width: 65px;
+            height: 65px;
+            border-radius: 15px;
+            object-fit: cover;
+        }
+
+        .status-tag {
+            font-size: 11px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            background: #e6fffa;
+            color: #2c7a7b;
+        }
+
+        .time-box {
+            background: var(--bg-light-blue);
+            padding: 10px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 95px;
+            border: 1px dashed var(--primary-blue);
+        }
+        .time-box span { display: block; font-weight: bold; color: var(--primary-blue); }
+
+    </style>
+</head>
+<body>
+
+<!-- ═══════════════════════ NAVBAR ═══════════════════════ -->
+<nav class="auticare-nav" role="navigation" aria-label="القائمة الرئيسية">
+  <div class="nav-wrap">
+    <div class="nav-logo">
+      <a href="../index.html" aria-label="الصفحة الرئيسية">
+        <img src="../images/LOGO.png" alt="أوتي كير">
+      </a>
+    </div>
+
+    <ul class="nav-menu" role="list">
+      <li><a href="../index.html">الرئيسية</a></li>
+      <li><a href="./screening.html">الفحص المبكر</a></li>
+      <li><a href="./resources.html">الموارد</a></li>
+      <li><a href="./progress.html" class="active">التقدم</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="./log.html" class="btn-ac btn-ac-primary">تسجيل الدخول</a>
+      <a href="./profile.html" aria-label="الملف الشخصي">
+        <img src="../images/child.jpg" class="nav-avatar" alt="الملف الشخصي">
+      </a>
+      <button type="button" class="nav-burger" id="navBurger" aria-expanded="false" aria-label="فتح القائمة">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile drawer -->
+<div class="nav-drawer" id="navDrawer" aria-hidden="true">
+  <a href="../index.html">الرئيسية</a>
+  <a href="./screening.html">الفحص المبكر</a>
+  <a href="./resources.html">الموارد</a>
+  <a href="./progress.html">التقدم</a>
+  <a href="./log.html" class="drawer-login">تسجيل الدخول</a>
+</div>
+
+<div class="container-fluid px-4 mt-4">
+    <div class="row g-4">
+        
+        <aside class="col-lg-3">
+            <div class="sidebar">
+                <a href="../Html/progress.html" class="menu active">مواعيد العلاج</a>
+                <a href="../Html/communication.html" class="menu">التواصل والتفاعل</a>
+                <a href="../Html/speech.html" class="menu">تطور الكلام</a>
+                <a href="../Html/audio.html" class="menu">الاستجابة للإشارات الصوتية</a>
+                <a href="../Html/emotions.html" class="menu">تمييز المشاعر</a>
+                <a href="../Html/meltdown.html" class="menu">متابعة النوبات</a>
+                <a href="../Html/learning.html" class="menu">مواد التعلم</a>
+            </div>
+        </aside>
+
+        <main class="col-lg-9">
+            <div class="row g-4">
+                
+                <div class="col-xl-5">
+                    <div class="calendar-card h-100 shadow-sm">
+                        <div class="calendar-header d-flex justify-content-between align-items-center mb-4">
+                            <button class="btn-nav-cal"><i class="fas fa-chevron-right"></i></button>
+                            <h5 class="fw-bold mb-0" style="color: var(--primary-blue);">سبتمبر 2025</h5>
+                            <button class="btn-nav-cal"><i class="fas fa-chevron-left"></i></button>
+                        </div>
+                        
+                        <div class="days-grid mb-2">
+                            <div class="day-label">س</div><div class="day-label">ح</div>
+                            <div class="day-label">ن</div><div class="day-label">ث</div>
+                            <div class="day-label">ر</div><div class="day-label">خ</div>
+                            <div class="day-label">ج</div>
+                        </div>
+
+                        <div class="days-grid" id="calendarGrid">
+                            </div>
+
+                        <div class="mt-4 pt-3 border-top">
+                            <div class="d-flex align-items-center gap-2 small text-muted">
+                                <span style="width: 8px; height: 8px; background: var(--accent-purple); border-radius: 50%;"></span>
+                                <span>أيام الجلسات المحددة للطفل</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-7">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="fw-bold mb-0"><i class="fas fa-calendar-check me-2 text-primary"></i> الجدول الزمني</h5>
+                        <button class="btn btn-primary rounded-pill px-4 shadow-sm" style="background: var(--primary-blue); font-size: 14px;">
+                            <i class="fas fa-plus me-1"></i> حجز جديد
+                        </button>
+                    </div>
+
+                    <div class="appointment-card">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" class="doctor-img">
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h6 class="fw-bold mb-1">جلسة علاج سلوكي (ABA)</h6>
+                                    <p class="small text-muted mb-2">د. آدم صالح - أخصائي سلوك</p>
+                                </div>
+                                <span class="status-tag">مؤكد</span>
+                            </div>
+                            <div class="small text-secondary"><i class="fas fa-map-marker-alt me-1 text-danger"></i> فرع مصر الجديدة</div>
+                        </div>
+                        <div class="time-box">
+                            <span class="small">13 سبتمبر</span>
+                            <span>11:30 ص</span>
+                        </div>
+                    </div>
+
+                    <div class="appointment-card">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" class="doctor-img">
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h6 class="fw-bold mb-1">تنمية مهارات وتركيز</h6>
+                                    <p class="small text-muted mb-2">د. سارة أحمد - أخصائية تخاطب</p>
+                                </div>
+                                <span class="status-tag" style="background: #fffaf0; color: #b7791f;">انتظار</span>
+                            </div>
+                            <div class="small text-secondary"><i class="fas fa-map-marker-alt me-1 text-danger"></i> فرع مدينة نصر</div>
+                        </div>
+                        <div class="time-box">
+                            <span class="small">15 سبتمبر</span>
+                            <span>04:00 م</span>
+                        </div>
+                    </div>
+
+                    <div class="appointment-card">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" class="doctor-img">
+                        <div class="flex-grow-1">
+                            <h6 class="fw-bold mb-1">جلسة علاج سلوكي (ABA)</h6>
+                            <p class="small text-muted mb-2">د. آدم صالح</p>
+                            <div class="small text-secondary"><i class="fas fa-map-marker-alt me-1 text-danger"></i> فرع مصر الجديدة</div>
+                        </div>
+                        <div class="time-box">
+                            <span class="small">22 سبتمبر</span>
+                            <span>11:30 ص</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+</div>
+
+<script src="../js/bootstrap.bundle.min.js"></script>
+<script>
+    // توليد الأيام في التقويم بشكل متناسق
+    const grid = document.getElementById('calendarGrid');
+    const events = [13, 15, 22]; // أيام الجلسات
+    
+    // إضافة أيام فارغة لبدء الشهر (مثال: يبدأ السبت)
+    for (let i = 1; i <= 30; i++) {
+        const day = document.createElement('div');
+        day.className = 'day-cell';
+        if (i === 13) day.classList.add('active');
+        if (events.includes(i)) day.classList.add('has-event');
+        day.innerText = i;
+        grid.appendChild(day);
+    }
+</script>
+
+</body>
+
+<script>
+  // ── Navbar hamburger ──
+  (function () {
+    var burger = document.getElementById('navBurger');
+    var drawer = document.getElementById('navDrawer');
+    if (!burger || !drawer) return;
+
+    function openDrawer() {
+      drawer.classList.add('is-open');
+      burger.classList.add('is-open');
+      burger.setAttribute('aria-expanded', 'true');
+      drawer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('is-open');
+      burger.classList.remove('is-open');
+      burger.setAttribute('aria-expanded', 'false');
+      drawer.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    burger.addEventListener('click', function () {
+      drawer.classList.contains('is-open') ? closeDrawer() : openDrawer();
+    });
+
+    document.addEventListener('click', function (e) {
+      if (drawer.classList.contains('is-open') &&
+          !drawer.contains(e.target) &&
+          !burger.contains(e.target)) {
+        closeDrawer();
+      }
+    });
+
+    drawer.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', closeDrawer);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeDrawer();
+    });
+  }());
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puzzle Layout</title>
+<link rel="stylesheet" href="../css/puzzel-page.css">
+<link rel="stylesheet" href="../css/all.min.css">
+ <link rel="stylesheet" href="../css/bootstrap.min.css">
+ 
+ <style>
+  .container {
+    max-width: 800px; /* لتحديد عرض منطقة اللعب ومنع تباعد القطع كثيراً */
+    margin: 0 auto;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.puzzle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    position: relative;
+    /* تأكدي من أن العرض والارتفاع مناسبين لحجم الشاشة */
+    width: 100%; 
+    max-width: 200px; 
+    height: 150px;
+    margin: 10px auto;
+    text-align: center;
+}
+ </style>
+</head>
+<body>
+
+  <a href="../Html/puzzel-page.html" class="next-arrow">
+  &#8594;  <!-- هذا رمز السهم → -->
+</a>
+  <div class="kids-toggle p-1 m-2 text-center">
+  <span class="fs-3 fw-bold">4-6 Age</span>
+  <label class="switch">
+    <input type="checkbox" id="kidsMode">
+    <span class="slider"></span>
+  </label>
+</div>
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+  <div class="row g-4 justify-content-center w-100">
+    
+    <div class="col-6 d-flex justify-content-center">
+      <a href="../Html/جسم الانسان.html" class="puzzle animals">
+        <span class="circle left cut"></span>
+        <span class="circle right"></span>
+        <span class="circle bottom cut"></span>
+        جسم الانسان
+      </a>
+    </div>
+
+    <div class="col-6 d-flex justify-content-center">
+      <a href="../Html/الاماكن.html" class="puzzle feelings">
+        <span class="circle left cut"></span>
+        <span class="circle bottom cut"></span>
+        السلوك 
+      </a>
+    </div>
+
+    <div class="col-6 d-flex justify-content-center">
+      <a href="../Html/المواقف.html" class="puzzle greetings">
+        <span class="circle top"></span>
+        <span class="circle right cut"></span>
+        الرد علي المواقف
+      </a>
+    </div>
+
+    <div class="col-6 d-flex justify-content-center">
+      <a href="../Html/تعلم الارقام.html" class="puzzle food">
+        <span class="circle top"></span>
+        <span class="circle right"></span>
+        <span class="circle left cut"></span>
+        تعلم الارقام
+      </a>
+    </div>
+
+  </div>
+</div>
+<script src="../js/games.js"></script>
+</body>
+</html>

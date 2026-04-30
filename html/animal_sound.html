@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة أصوات الحيوانات الذكية</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #a8e063 0%, #56ab2f 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .game-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            max-width: 800px;
+            width: 95%;
+        }
+        .level-badge {
+            background: #ff9f43;
+            color: white;
+            padding: 5px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        .animal-img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 5px solid transparent;
+            margin: 10px;
+            background: #eee;
+        }
+        .animal-img:hover {
+            transform: scale(1.05);
+            border-color: #56ab2f;
+        }
+        .play-btn {
+            background: #56ab2f;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+        .play-btn:hover {
+            background: #458a25;
+            transform: translateY(-3px);
+        }
+        .progress { height: 10px; border-radius: 10px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="game-card text-center">
+    <div id="game-content">
+        <div class="level-badge" id="levelText">المستوى 1</div>
+        <h2 class="mb-4">اسمع الصوت.. وخمن الحيوان الصحيح!</h2>
+        
+        <div class="mb-4">
+            <button class="play-btn" onclick="playTargetSound()">
+                🔊 تشغيل صوت اللغز
+            </button>
+        </div>
+
+        <div id="animalContainer" class="d-flex flex-wrap justify-content-center">
+            </div>
+
+        <div class="progress mt-4">
+            <div id="progressBar" class="progress-bar bg-success" style="width: 0%"></div>
+        </div>
+        <p id="feedback" class="mt-3 fw-bold"></p>
+    </div>
+</div>
+
+<script>
+// 2. كود JavaScript (المنطق والمستويات)
+
+const gameData = [
+    {
+        target: 'cow',
+        options: [
+            { id: 'cow', img: '../images/بقرة.jpg', sound: '../Audios/cow_audio.mp3' },
+            { id: 'cat', img: '../images/قطه.jpg', sound: '../Audios/cat_audio.mp3' },
+            { id: 'dog', img: '../images/كلب.jpg', sound: '../Audios/dog_audio.mp3' }
+        ]
+    },
+    {
+        target: 'lion',
+        options: [
+            { id: 'lion', img: '../images/اسد.jpg', sound: '../Audios/lion_audio.mp3' },
+            { id: 'elephant', img: '../images/فيل.jpg', sound: '../Audios/elephant_audio.mp3' },
+            { id: 'monkey', img: '../images/قرد.jpg', sound: '../Audios/monkey_audio.mp3' }
+        ]
+    },
+    {
+        target: 'duck',
+        options: [
+            { id: 'duck', img: '../images/بطه.jpg', sound: '../Audios/duck_audio.mp3' },
+            { id: 'sheep', img: '../images/خروف.jpg', sound: '../Audios/sheep_audio.mp3' },
+            { id: 'horse', img: '../images/حصان.jpg', sound: '../Audios/horse_audio.mp3' }
+        ]
+    }
+];
+
+let currentLevel = 0;
+let canClick = true;
+
+
+function loadLevel() {
+    const level = gameData[currentLevel];
+    const container = document.getElementById('animalContainer');
+    const levelText = document.getElementById('levelText');
+    const feedback = document.getElementById('feedback');
+    const progressBar = document.getElementById('progressBar');
+
+    // تحديث الواجهة
+    container.innerHTML = '';
+    feedback.innerText = '';
+    levelText.innerText = `المستوى ${currentLevel + 1}`;
+    progressBar.style.width = `${(currentLevel / gameData.length) * 100}%`;
+
+    // إنشاء صور الحيوانات
+    level.options.forEach(animal => {
+        const img = document.createElement('img');
+        img.src = animal.img;
+        img.className = 'animal-img';
+        img.onclick = () => checkAnswer(animal);
+        container.appendChild(img);
+    });
+    
+    canClick = true;
+}
+
+
+// تشغيل صوت الحيوان المطلوب (اللغز)
+function playTargetSound() {
+    const level = gameData[currentLevel];
+    const targetAnimal = level.options.find(a => a.id === level.target);
+    const audio = new Audio(targetAnimal.sound);
+    audio.play();
+}
+
+// التحقق من الإجابة وتشغيل صوت الحيوان الذي تم الضغط عليه
+function checkAnswer(animal) {
+    if (!canClick) return;
+
+    // تشغيل صوت الحيوان الذي ضغط عليه المستخدم (طلبك الخاص)
+    const clickSound = new Audio(animal.sound);
+    clickSound.play();
+
+    const feedback = document.getElementById('feedback');
+    const level = gameData[currentLevel];
+
+    if (animal.id === level.target) {
+        canClick = false;
+        feedback.innerText = "احسنت! إجابة صحيحة 🎉";
+        feedback.style.color = "green";
+        
+        setTimeout(() => {
+            currentLevel++;
+            if (currentLevel < gameData.length) {
+                loadLevel();
+            } else {
+                finishGame();
+            }
+        }, 2000);
+    } else {
+        feedback.innerText = "حاول مرة أخرى! هذا صوت حيوان آخر ❌";
+        feedback.style.color = "red";
+    }
+}
+
+function finishGame() {
+    // 1. تحديث شريط التقدم أولاً
+    document.getElementById('progressBar').style.width = "100%";
+
+    // 2. تشغيل الصوت (تأكدي أن المسار والاسم مطابقين لما عندكِ)
+    const clapSound = new Audio('../Audios/clapping_audio.mp3'); 
+    
+    // إجبار المتصفح على التحميل ثم التشغيل
+    clapSound.load(); 
+    clapSound.play().catch(e => console.log("خطأ في تشغيل التصفيق: ", e));
+
+    // 3. عرض رسالة الفوز
+    const gameContent = document.getElementById('game-content');
+    gameContent.innerHTML = `
+        <div style="animation: fadeIn 1s;">
+            <h1 style="font-size: 5rem;">🏆</h1>
+            <h2 class="text-success fw-bold">أنت رائع حقاً!</h2>
+            <p class="lead">لقد عرفت جميع الحيوانات!</p>
+            <button class="btn btn-success btn-lg mt-3" onclick="location.reload()">إعادة اللعب 🔄</button>
+        </div>
+    `;
+}
+// بدء المستوى الأول عند التحميل
+window.onload = loadLevel;
+
+</script>
+</body>
+</html>

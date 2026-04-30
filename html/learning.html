@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المكتبة التعليمية الشاملة - أوتي كير</title>
+    <link rel="stylesheet" href="../css/shared.css">
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/all.min.css">
+
+     <style>
+        :root {
+            --primary-blue: #2b6cb0;
+            --bg-light-blue: #eaf2fb;
+            --sidebar-hover: #dce6f5;
+            --text-dark: #333;
+            --danger-red: #e53e3e;
+            --success-green: #38a169;
+        }
+
+        body {
+            direction: rtl;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            padding-top: 110px;
+        }
+
+        /* المكونات الثابتة (نفس التصميم الموحد) */
+        .nav { box-shadow: 0 2px 10px rgba(0,0,0,0.08); background: #fff; position: fixed; top: 0; width: 100%; z-index: 1000; padding: 10px 0; }
+        .nav .logo { width: 80px; }
+        .nav-links { display: flex; gap: 3rem; list-style: none; margin: 0; }
+        .nav a { text-decoration: none; color: var(--text-dark); font-weight: 600; }
+        .nav a.active { color: var(--primary-blue); }
+        .child-profile-img { width: 55px; height: 55px; border-radius: 50%; border: 2px solid var(--bg-light-blue); }
+
+        .sidebar { background: var(--bg-light-blue); padding: 20px; border-radius: 20px; display: flex; flex-direction: column; gap: 12px; }
+        .menu { padding: 12px 15px; border-radius: 15px; background: var(--sidebar-hover); text-decoration: none; color: var(--text-dark); font-weight: bold; text-align: center; }
+        .menu.active { background: var(--primary-blue); color: white !important; }
+
+        /* تنسيق الأقسام */
+        .category-section { margin-bottom: 50px; }
+        .section-title { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            margin-bottom: 25px; 
+            padding-bottom: 10px; 
+            border-bottom: 2px solid #e2e8f0; 
+            color: var(--primary-blue);
+        }
+
+        .material-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: 0.3s;
+            border: 1px solid #edf2f7;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+        .material-card:hover { transform: translateY(-5px); box-shadow: 0 12px 20px rgba(0,0,0,0.08); }
+
+        /* قسم التوعية بالتحرش - ستايل خاص */
+        .safety-card { border-right: 5px solid var(--danger-red); background: #fff5f5; }
+        .safety-icon { color: var(--danger-red); font-size: 2rem; margin-bottom: 15px; }
+
+        .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+        .btn-download { background: var(--primary-blue); color: white; border-radius: 10px; padding: 8px 15px; text-decoration: none; font-size: 14px; transition: 0.3s; }
+        .btn-download:hover { background: #1a4a7a; color: white; }
+
+        .game-tag { background: #ebf8ff; color: #2b6cb0; padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: bold; }
+    </style>
+    <style>
+        :root {
+            --primary-blue: #2b6cb0;
+            --bg-light-blue: #eaf2fb;
+            --sidebar-hover: #dce6f5;
+            --text-dark: #333;
+            --accent-purple: #6c63ff;
+            --gray-light: #f8fafc;
+        }
+
+        body {
+            direction: rtl;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding-top: var(--nav-h);
+        }
+
+
+
+        /* ==== Sidebar (التصميم الاحترافي المعتمد) ==== */
+        .sidebar {
+            background: var(--bg-light-blue);
+            padding: 20px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: sticky;
+            top: 130px;
+        }
+
+        .menu {
+            padding: 12px 15px;
+            border-radius: 15px;
+            background: var(--sidebar-hover);
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: 0.3s;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .menu:hover {
+            background: #c8dbf3;
+            color: var(--primary-blue);
+        }
+
+        .menu.active {
+            background: var(--primary-blue);
+            color: white !important;
+        }
+
+        /* ==== Content Cards (تنسيق المكتبة) ==== */
+        .category-section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+            color: var(--text-dark);
+        }
+
+        .material-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border-right: 6px solid #ddd;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+            transition: 0.3s;
+        }
+
+        .material-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .card-safety {
+            border-right-color: var(--danger-red);
+        }
+
+        .card-tips {
+            border-right-color: var(--success-green);
+        }
+
+        .card-games {
+            border-right-color: var(--warning-orange);
+        }
+
+        .icon-header {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        /* Responsive */
+        @media (max-width: 991px) {
+            body {
+                padding-top: 100px;
+            }
+
+            .nav .logo {
+                width: 150px;
+            }
+
+            .sidebar {
+                position: static;
+                flex-direction: row;
+                overflow-x: auto;
+                white-space: nowrap;
+                padding: 10px;
+            }
+
+            .menu {
+                padding: 8px 20px;
+            }
+
+            .nav-links {
+                display: none !important;
+            }
+
+           
+        }
+         a{
+                text-decoration: none !important;
+            }
+    </style>
+</head>
+
+<body>
+
+    <nav class="auticare-nav" role="navigation" aria-label="القائمة الرئيسية">
+        <div class="nav-wrap">
+
+            <div class="nav-logo">
+                <a href="../index.html" aria-label="الصفحة الرئيسية">
+                    <img src="../images/LOGO.png" alt="أوتي كير">
+                </a>
+            </div>
+
+            <ul class="nav-menu" role="list">
+                <li><a href="../index.html">الرئيسية</a></li>
+                <li><a href="../Html/screening.html">الفحص المبكر</a></li>
+                <li><a href="../Html/resources.html">الموارد</a></li>
+                <li><a href="../Html/progress.html">التقدم</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="../Html/log.html" class="btn-ac btn-ac-primary">تسجيل الدخول</a>
+                <a href="../Html/profile.html" aria-label="الملف الشخصي">
+                    <img src="../images/child.jpg" class="nav-avatar" alt="الملف الشخصي">
+                </a>
+                <button type="button" class="nav-burger" id="navBurger" aria-expanded="false" aria-label="فتح القائمة">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- Mobile drawer -->
+    <div class="nav-drawer" id="navDrawer" aria-hidden="true">
+        <a href="../index.html">الرئيسية</a>
+        <a href="../Html/screening.html">الفحص المبكر</a>
+        <a href="../Html/resources.html">الموارد</a>
+        <a href="../Html/progress.html">التقدم</a>
+        <a href="../Html/log.html" class="drawer-login">تسجيل الدخول</a>
+    </div>
+
+    <div class="container-fluid px-4">
+        <div class="row g-4">
+            <aside class="col-lg-3">
+                <div class="sidebar">
+                    <a href="../Html/progress.html" class="menu">مواعيد العلاج</a>
+                    <a href="../Html/communication.html" class="menu">التواصل والتفاعل</a>
+                    <a href="../Html/speech.html" class="menu">تطور الكلام</a>
+                    <a href="../Html/audio.html" class="menu">الاستجابة للإشارات الصوتية</a>
+                    <a href="../Html/emotions.html" class="menu">تمييز المشاعر</a>
+                    <a href="../Html/meltdown.html" class="menu">متابعة النوبات</a>
+                    <a href="../Html/learning.html" class="menu active">مواد التعلم</a>
+                </div>
+            </aside>
+
+            <main class="col-lg-9">
+
+                <section class="category-section">
+                    <div class="section-title">
+                        <i class="fas fa-user-shield text-danger"></i>
+                        <h4 class="fw-bold mb-0">حماية الطفل (توعية ضد التحرش)</h4>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="material-card card-safety">
+                                <i class="fas fa-hand-paper icon-header text-danger"></i>
+                                <h6 class="fw-bold">دليل "حدود الجسد"</h6>
+                                <p class="small text-muted mb-0">تعليم الطفل أن جسده ملكه بالكامل، وتمييز اللمسة
+                                    "المريحة" من "غير المريحة" باستخدام صور توضيحية بسيطة تناسب قدراته.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="material-card card-safety">
+                                <i class="fas fa-bullhorn icon-header text-danger"></i>
+                                <h6 class="fw-bold">قاعدة "لا.. اذهب.. أخبر"</h6>
+                                <p class="small text-muted mb-0">تدريب الطفل على ثلاث خطوات أساسية: قول "لا" بصوت واضح،
+                                    الابتعاد عن الشخص فوراً، وإخبار شخص يثق به عما حدث.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="category-section">
+                    <div class="section-title">
+                        <i class="fas fa-lightbulb text-success"></i>
+                        <h4 class="fw-bold mb-0">إرشادات ونصائح للأهل</h4>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="material-card card-tips">
+                                <h6 class="fw-bold"><i class="fas fa-check me-2 text-success"></i>الروتين البصري</h6>
+                                <p class="small text-muted">استخدام الجداول المصورة يساعد الطفل على توقع الأحداث القادمة
+                                    ويقلل من نوبات القلق والتوتر اليومي.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="material-card card-tips">
+                                <h6 class="fw-bold"><i class="fas fa-check me-2 text-success"></i>التواصل الفعّال</h6>
+                                <p class="small text-muted">تحدث مع طفلك بجمل قصيرة وواضحة، واحرص على النزول لمستوى
+                                    عينيه عند التوجيه لزيادة التركيز.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="material-card card-tips">
+                                <h6 class="fw-bold"><i class="fas fa-check me-2 text-success"></i>التعزيز الإيجابي</h6>
+                                <p class="small text-muted">كافئ طفلك فورياً عند قيامه بسلوك جيد، المكافأة ليست دائماً
+                                    مادية بل قد تكون ثناءً أو نشاطاً يحبه.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="category-section">
+                    <div class="section-title">
+                        <i class="fas fa-puzzle-piece text-warning"></i>
+                        <h4 class="fw-bold mb-0">ألعاب منزلية لتنمية المهارات</h4>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="material-card card-games">
+                                <h6 class="fw-bold text-warning">لعبة "صيد الألوان"</h6>
+                                <p class="small text-muted">اطلب من الطفل جمع 5 أشياء من المنزل لها نفس اللون. هذه
+                                    اللعبة تنمي مهارات التصنيف، الانتباه البصري، والحركة.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="material-card card-games">
+                                <h6 class="fw-bold text-warning">لعبة "التقليد أمام المرآة"</h6>
+                                <p class="small text-muted">قف مع طفلك أمام المرآة وقم بعمل تعابير وجه (سعيد، حزين،
+                                    مندهش) واطلبي منه تقليدك لتعزيز تمييز المشاعر.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="../js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ── Navbar hamburger ──
+        (function () {
+            var burger = document.getElementById('navBurger');
+            var drawer = document.getElementById('navDrawer');
+            if (!burger || !drawer) return;
+
+            function openDrawer() {
+                drawer.classList.add('is-open');
+                burger.classList.add('is-open');
+                burger.setAttribute('aria-expanded', 'true');
+                drawer.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeDrawer() {
+                drawer.classList.remove('is-open');
+                burger.classList.remove('is-open');
+                burger.setAttribute('aria-expanded', 'false');
+                drawer.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+            }
+
+            burger.addEventListener('click', function () {
+                drawer.classList.contains('is-open') ? closeDrawer() : openDrawer();
+            });
+
+            document.addEventListener('click', function (e) {
+                if (drawer.classList.contains('is-open') &&
+                    !drawer.contains(e.target) &&
+                    !burger.contains(e.target)) {
+                    closeDrawer();
+                }
+            });
+
+            drawer.querySelectorAll('a').forEach(function (link) {
+                link.addEventListener('click', closeDrawer);
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') closeDrawer();
+            });
+        }());
+    </script>
+</body>
+
+</html>

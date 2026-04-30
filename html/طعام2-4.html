@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الفواكه والخضروات - قاموسي الأول</title>
+    <link rel="stylesheet" href="../css/all.min.css">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #fff9e6; /* لون أصفر فاتح مريح للعين */
+            margin: 0;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-around; 
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .counter {
+            font-size: 20px;
+            font-weight: bold;
+            color: #e67e22; /* لون برتقالي */
+            height: 30px;
+        }
+
+        .card-container {
+            width: 90%;
+            max-width: 320px;
+            height: 55vh; 
+            cursor: pointer;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            border-radius: 35px;
+            background: white;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 5px solid #fff;
+            transition: transform 0.2s ease;
+        }
+
+        .card img {
+            max-width: 90%;
+            max-height: 65%;
+            object-fit: contain;
+        }
+
+        .card p {
+            font-size: 42px;
+            font-weight: bold;
+            margin: 15px 0 0;
+            color: #2c3e50;
+        }
+
+        .controls {
+            display: flex;
+            gap: 30px;
+            height: 100px;
+            align-items: center;
+        }
+
+        .btn-action {
+            width: 80px;
+            height: 80px;
+            border: none;
+            border-radius: 50%;
+            font-size: 35px;
+            cursor: pointer;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.1s;
+        }
+
+        /* ألوان الأزرار المعدلة */
+        .btn-next { background-color: #e67e22; box-shadow: 0 6px 0 #d35400; }
+        .btn-clap { background-color: #f1c40f; box-shadow: 0 6px 0 #f39c12; }
+
+        .btn-action:active {
+            box-shadow: 0 2px 0;
+            transform: translateY(4px);
+        }
+
+        .fa-arrow-left { transform: scaleX(-1); }
+
+        .swap { animation: bounceIn 0.5s ease; }
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 0.9; transform: scale(1.1); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="clapping_audio" src="../Audios/clapping_audio.wav"></audio>
+
+    <div class="counter" id="counter">1 / 20</div>
+
+    <div class="card-container" onclick="speakCurrentWord()">
+        <div id="gameCard" class="card">
+            <img id="wordImage" src="../images/apple.jpg" alt="فاكهة">
+            <p id="wordText">تُفَّاح</p>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="btn-action btn-clap" onclick="playClap()">
+            <i class="fas fa-hands-clapping"></i>
+        </button>
+
+        <button class="btn-action btn-next" onclick="nextLesson()">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+    </div>
+
+    <script>
+        // مصفوفة الفواكه والخضروات (20 صنف)
+        const lessons = [
+            { text: "تُفَّاح", image: "../images/apple.jpg" },
+            { text: "مَوْز", image: "../images/banana.jpg" },
+            { text: "بُرْتُقَال", image: "../images/orange.jpg" },
+            { text: "فَرَاوِلَة", image: "../images/فراوله.jpg" },
+            { text: "عِنَب", image: "../images/عنب.jpg" },
+            { text: "بِطِّيخ", image: "../images/بطيخ.jpg" },
+            { text: "مَانْجُو", image: "../images/مانجو.jpg" },
+            { text: "أَنَانَاس", image: "../images/اناناس.jpg" },
+            { text: "كُمَّثْرَى", image: "../images/كمثري.jpg" },
+            { text: "خَوْخ", image: "../images/خوخ.jpg" },
+            { text: "جَزَر", image: "../images/جزر.jpg" },
+            { text: "خِيَار", image: "../images/خيار.jpg" },
+            { text: "طَمَاطِم", image: "../images/طماطم.jpg" },
+            { text: "بَطَاطِس", image: "../images/بطاطس.jpg" },
+            { text: "فُلْفُل", image: "../images/فلفل.jpg" },
+            { text: "بَاذِنْجَان", image: "../images/باذنجان.jpg" },
+            { text: "بَصَل", image: "../images/بصل.jpg" },
+            { text: "ثَوْم", image: "../images/ثوم.jpg" },
+            { text: "خَسّ", image: "../images/خس.jpg" },
+            { text: "ذُرَة", image: "../images/ذره.jpg" }
+        ];
+
+        let currentIndex = 0;
+
+        function speakCurrentWord() {
+            window.speechSynthesis.cancel();
+            let speech = new SpeechSynthesisUtterance(lessons[currentIndex].text);
+            speech.lang = "ar-SA";
+            speech.rate = 0.7;
+            window.speechSynthesis.speak(speech);
+        }
+
+        function playClap() {
+            const audio = document.getElementById('clapping_audio');
+            if (audio) {
+                audio.currentTime = 0;
+                audio.play();
+                setTimeout(() => { audio.pause(); }, 4000); 
+            }
+            const card = document.getElementById('gameCard');
+            card.style.borderColor = "#2ecc71"; // لون أخضر عند التشجيع
+            setTimeout(() => { card.style.borderColor = "#fff"; }, 500);
+        }
+
+        function nextLesson() {
+            currentIndex++;
+            if (currentIndex >= lessons.length) currentIndex = 0;
+            
+            const card = document.getElementById('gameCard');
+            const img = document.getElementById('wordImage');
+            const text = document.getElementById('wordText');
+            const counter = document.getElementById('counter');
+
+            card.classList.remove('swap');
+            void card.offsetWidth; 
+            card.classList.add('swap');
+
+            img.src = lessons[currentIndex].image;
+            text.innerText = lessons[currentIndex].text;
+            counter.innerText = `${currentIndex + 1} / ${lessons.length}`;
+
+            setTimeout(speakCurrentWord, 400);
+        }
+
+        window.onload = () => { setTimeout(speakCurrentWord, 500); };
+    </script>
+</body>
+</html>

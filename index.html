@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أوتي كير</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/shared.css">
+    <link rel="stylesheet" href="./css/home.css">
+    <link rel="stylesheet" href="./css/all.min.css">
+</head>
+
+<body>
+    <!-- ═══════════════════════ NAVBAR ═══════════════════════ -->
+    <nav class="auticare-nav" role="navigation" aria-label="القائمة الرئيسية">
+      <div class="nav-wrap">
+
+        <div class="nav-logo">
+          <a href="./index.html" aria-label="الصفحة الرئيسية">
+            <img src="./images/LOGO.png" alt="أوتي كير">
+          </a>
+        </div>
+
+        <ul class="nav-menu" role="list">
+          <li><a href="./index.html" class="active">الرئيسية</a></li>
+          <li><a href="./Html/screening.html">الفحص المبكر</a></li>
+          <li><a href="./Html/resources.html">الموارد</a></li>
+          <li><a href="./Html/progress.html">التقدم</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="./Html/log.html" class="btn-ac btn-ac-primary">تسجيل الدخول</a>
+          <a href="./Html/profile.html" aria-label="الملف الشخصي">
+            <img src="./images/child.jpg" class="nav-avatar" alt="الملف الشخصي">
+          </a>
+          <button type="button" class="nav-burger" id="navBurger" aria-expanded="false" aria-label="فتح القائمة">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+
+      </div>
+    </nav>
+
+    <!-- Mobile drawer -->
+    <div class="nav-drawer" id="navDrawer" aria-hidden="true">
+      <a href="./index.html">الرئيسية</a>
+      <a href="./Html/screening.html">الفحص المبكر</a>
+      <a href="./Html/resources.html">الموارد</a>
+      <a href="./Html/progress.html">التقدم</a>
+      <a href="./Html/log.html" class="drawer-login">تسجيل الدخول</a>
+    </div>
+
+    <!-- ═══════════════════════ HERO ═══════════════════════ -->
+    <div class="hero">
+        <div class="container">
+
+            <div class="main-content p-3">
+                <p class="heading fs-2">ابدأ رحلتك لفهم طفلك بشكل أفضل</p>
+                <p class="secondary-content primary-color w-50 fw-medium">
+                    أوتي كير هو نظام ذكي قائم على الويب يدمج نماذج الذكاء الاصطناعي لتحديد التوحد ودرجاته. كما يقدم
+                    ألعاباً، طرق علاجية، ونصائح عملية للآباء.
+                </p>
+            </div>
+
+            <!-- Boxes -->
+            <section class="features py-5">
+                <div class="container text-center">
+
+                    <h2 class="fw-bold mb-3 primary-blue-text">ماذا نقدم لك؟</h2>
+                    <div class="header-line mx-auto mb-4"></div>
+                    <p class="mb-5 text-muted" style="font-size: 1.1rem;">نوفر لك كل ما تحتاجه لمتابعة حالة طفلك بسهولة
+                        وذكاء</p>
+
+                    <div class="row g-4">
+
+                        <div class="col-lg-3 col-md-6">
+                            <a href="./Html/screening.html" class="feature-link">
+                                <div class="feature-box p-4 rounded-4">
+                                    <i class="fa-solid fa-brain icon-feature"></i>
+                                    <h5>تحليل ذكي</h5>
+                                    <p>نستخدم تقنيات الذكاء الاصطناعي الحديثة لتقييم حالة الطفل بدقة واحترافية.</p>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="col-lg-3 col-md-6">
+                            <a href="./Html/2-4.html" class="feature-link">
+                                <div class="feature-box p-4 rounded-4">
+                                    <i class="fa-solid fa-gamepad icon-feature"></i>
+                                    <h5>ألعاب تعليمية</h5>
+                                    <p>مجموعة مختارة من الألعاب التفاعلية التي تساعد على تطوير مهارات الطفل الحركية
+                                        والذهنية.</p>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="col-lg-3 col-md-6">
+                            <a href="./Html/progress.html" class="feature-link">
+                                <div class="feature-box p-4 rounded-4">
+                                    <i class="fa-solid fa-chart-line icon-feature"></i>
+                                    <h5>متابعة التقدم</h5>
+                                    <p>لوحة تحكم ذكية لمراقبة تطور الطفل وتسجيل التحسن الملحوظ خطوة بخطوة.</p>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="col-lg-3 col-md-6">
+                            <a href="./Html/resources.html" class="feature-link">
+                                <div class="feature-box p-4 rounded-4">
+                                    <i class="fa-solid fa-user-doctor icon-feature"></i>
+                                    <h5>نصائح مخصصة</h5>
+                                    <p>توصيات علمية وبرامج مخصصة مبنية على تقييم دقيق لكل حالة على حدة.</p>
+                                </div>
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- تعريف -->
+    <section class="autism-definition py-5 position-relative">
+        <div class="container position-relative" style="z-index: 2;">
+
+            <div class="text-center mb-5">
+                <h2 class="fw-bold mb-3 primary-blue-text">تعريف التوحد</h2>
+                <div class="header-line mx-auto"></div>
+
+                <p class="mb-4 mt-2 text-muted mx-auto" style="max-width: 600px;">تعرف على اضطراب طيف التوحد بأسلوب علمي
+                    ومبسط</p>
+            </div>
+
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-7 text-center text-lg-end">
+                    <div class="definition-box p-5 rounded-5 shadow-sm">
+                        <h3 class="fw-bold mb-4 secondary-blue-text">ما هو التوحد؟</h3>
+                        <p class="lead text-muted lh-lg mb-0">
+                            التوحد، أو اضطراب طيف التوحد (**ASD**)، هو رحلة فريدة من نوعها؛ حيث يشير إلى مجموعة واسعة من
+                            الحالات التي تتميز بصعوبات في المهارات الاجتماعية، والسلوكيات المتكررة، والتواصل اللفظي وغير
+                            اللفظي. نحن هنا لنفهم هذا العالم بشكل أعمق ونقدم الدعم المناسب.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-5 text-center">
+                    <div class="puzzle-piece-container">
+                        <i class="fa-solid fa-puzzle-piece fa-10x shadow-lg animated-puzzle"
+                            style="color: #2b6cb0;"></i>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="env-factors-puzzle py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h5 class="fw-bold primary-blue-text">الدليل الكامل للعوامل البيئية</h5>
+                <div class="header-line mx-auto"></div>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="puzzle-card pz-1">
+                        <div class="pz-content">
+                            <i class="fa-solid fa-clock"></i>
+                            <p>تقدم عمر الوالدين</p>
+                        </div>
+                        <div class="knob knob-right"></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="puzzle-card pz-2">
+                        <div class="pz-content">
+                            <i class="fa-solid fa-mask-face"></i>
+                            <p>التلوث والمبيدات الحشرية</p>
+                        </div>
+                        <div class="knob knob-bottom"></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="puzzle-card pz-3">
+                        <div class="pz-content">
+                            <i class="fa-solid fa-hospital-user"></i>
+                            <p>سمنة وسكري الأم</p>
+                        </div>
+                        <div class="knob knob-left"></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="puzzle-card pz-4">
+                        <div class="pz-content">
+                            <i class="fa-solid fa-baby-carriage"></i>
+                            <p>الولادة المبكرة جداً</p>
+                        </div>
+                        <div class="knob knob-top"></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="puzzle-card pz-5">
+                        <div class="pz-content">
+                            <i class="fa-solid fa-wind"></i>
+                            <p>نقص أكسجين الجنين</p>
+                        </div>
+                        <div class="knob knob-right"></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="puzzle-card pz-6">
+                        <div class="pz-content">
+                            <i class="fa-solid fa-pills"></i>
+                            <p>أدوية معينة أثناء الحمل</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5 text-center p-4 rounded-4" style="background: #f8f9fa; border: 1px dashed #ced4da;">
+                <p class="small text-muted mb-0">
+                    <i class="fas fa-info-circle me-1"></i>
+                    <b>ملاحظة:</b> هذه العوامل لا تسبب التوحد بشكل مباشر، ولكنها "تزيد من احتمالية" الإصابة بجانب
+                    العوامل الوراثية والجينية.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- الكروت -->
+    <section class="early-signs py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold primary-blue-text">دليل أعراض التوحد الشامل</h2>
+                <div class="header-line mx-auto"></div>
+                <p class="text-muted mt-3">تنقسم الأعراض إلى عدة جوانب، اكتشافها يساعد في التدخل المبكر</p>
+            </div>
+
+            <ul class="nav nav-pills mb-5 justify-content-center" id="signsTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active rounded-pill px-4 me-2" id="social-tab" data-bs-toggle="pill"
+                        data-bs-target="#social" type="button">التواصل الاجتماعي</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link rounded-pill px-4 me-2" id="behavior-tab" data-bs-toggle="pill"
+                        data-bs-target="#behavior" type="button">السلوكيات المكررة</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link rounded-pill px-4" id="sensory-tab" data-bs-toggle="pill"
+                        data-bs-target="#sensory" type="button">الحواس والحركة</button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="signsTabContent">
+
+                <div class="tab-pane fade show active" id="social" role="tabpanel">
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="sign-card">
+                                <div class="card-img-wrapper"><img src="./images/sign-5.jpeg"></div>
+                                <div class="card-body-content">
+                                    <h3>التواصل البصري</h3>
+                                    <p>تجنب النظر المباشر في العين أو صعوبة الاستمرار فيه أثناء الحديث.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="sign-card">
+                                <div class="card-img-wrapper"><img src="./images/sign-4.jpeg"></div>
+                                <div class="card-body-content">
+                                    <h3>تأخر الكلام والمصاداة</h3>
+                                    <p>تأخر النطق أو تكرار الكلمات (المصاداة) دون فهم معناها الحقيقي.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="sign-card">
+                                <div class="card-img-wrapper"><img src="./images/sign-6.jpeg"></div>
+                                <div class="card-body-content">
+                                    <h3>ضعف الاستجابة</h3>
+                                    <p>عدم الالتفات عند المناداة باسمه أو تفضيل اللعب المنفرد دائماً.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="behavior" role="tabpanel">
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="sign-card">
+                                <div class="card-img-wrapper"><img src="./images/sign-1.jpeg"></div>
+                                <div class="card-body-content">
+                                    <h3>حركات نمطية</h3>
+                                    <p>رفرفة اليدين، الدوران حول النفس، أو هز الجسم بشكل متكرر.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="sign-card">
+                                <div class="card-img-wrapper"><img src="./images/sign-2.jpeg"></div>
+                                <div class="card-body-content">
+                                    <h3>التمسك الشديد بالروتين</h3>
+                                    <p>الانزعاج الشديد من أبسط تغيير في ترتيب الأشياء أو جدول اليوم.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="sign-card">
+                                <div class="card-img-wrapper"><img src="./images/sign-3.jpeg"></div>
+                                <div class="card-body-content">
+                                    <h3>اهتمامات محدودة</h3>
+                                    <p>التركيز المبالغ فيه على أجزاء اللعب (مثل عجلات السيارة) بدل اللعبة كاملة.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="sensory" role="tabpanel">
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="sign-card">
+                                <div class="card-img-wrapper"><img src="./images/sign-2.jpeg"></div>
+                                <div class="card-body-content">
+                                    <h3>حساسية مفرطة</h3>
+                                    <p>خوف أو انزعاج من الأصوات العالية، الأضواء، أو ملمس معين للملابس.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="sign-card">
+                                <div class="card-img-wrapper"><img src="./images/sign-6.jpeg"></div>
+                                <div class="card-body-content">
+                                    <h3>المشي على الأطراف</h3>
+                                    <p>المشي على أطراف أصابع القدمين بشكل مستمر وغير مبرر طبياً.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="sign-card">
+                                <div class="card-img-wrapper"><img src="./images/sign-7.jpeg"></div>
+                                <div class="card-body-content">
+                                    <h3>غياب الوعي بالخطر</h3>
+                                    <p>عدم الشعور بالخوف من المرتفعات أو النار، أو ضعف الاستجابة للألم.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <section class="complications py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold primary-blue-text">التحديات والمضاعفات المحتملة</h2>
+                <div class="header-line mx-auto"></div>
+                <p class="text-muted mt-3">التحديات التي قد يواجهها الأشخاص ذوو التوحد في حياتهم اليومية</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="comp-card">
+                        <div class="comp-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <h5>المدرسة والتعلم</h5>
+                        <p>صعوبات في التأقلم مع المناهج التقليدية أو البيئة المدرسية المزدحمة.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="comp-card">
+                        <div class="comp-icon"><i class="fa-solid fa-briefcase"></i></div>
+                        <h5>الحصول على وظيفة</h5>
+                        <p>تحديات في اجتياز مقابلات العمل أو الاندماج في بيئات العمل الجماعية.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="comp-card">
+                        <div class="comp-icon"><i class="fa-solid fa-house-user"></i></div>
+                        <h5>الاستقلالية</h5>
+                        <p>صعوبة في العيش بشكل مستقل تماماً دون دعم خارجي في المهام اليومية.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="comp-card">
+                        <div class="comp-icon"><i class="fa-solid fa-people-arrows"></i></div>
+                        <h5>العزلة الاجتماعية</h5>
+                        <p>الميل للابتعاد عن التجمعات وصعوبة تكوين صداقات مستمرة وعميقة.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="comp-card">
+                        <div class="comp-icon"><i class="fa-solid fa-house-chimney-medical"></i></div>
+                        <h5>التوتر الأسري</h5>
+                        <p>الضغط النفسي والعبء المادي الذي قد تشعر به الأسرة لتوفير الرعاية.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="comp-card danger-accent">
+                        <div class="comp-icon"><i class="fa-solid fa-shield-virus"></i></div>
+                        <h5>التنمر والإيذاء</h5>
+                        <p>زيادة احتمالية الوقوع كضحية للتنمر بسبب الاختلافات السلوكية.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="prevention-section py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold primary-blue-text">الوقاية والتدخل المبكر</h2>
+                <div class="header-line-blue mx-auto"></div>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-6">
+                    <div class="info-card prevention-card h-100 p-4">
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="info-icon bg-blue-soft text-primary">
+                                <i class="fa-solid fa-microscope"></i>
+                            </div>
+                            <h4 class="fw-bold mb-0 ms-3">ماذا يقول العلم؟</h4>
+                        </div>
+                        <p class="text-secondary lh-lg">
+                            لا توجد طريقة مؤكدة للوقاية، لكن الدراسات تبحث في دور <strong>حمض الفوليك</strong>
+                            وفيتامينات ما قبل الولادة. حتى الآن، لا توجد إجابة قاطعة بسبب تفاوت جودة الأبحاث، وما زال
+                            العالم بانتظار دراسات أكثر دقة.
+                        </p>
+                        <div class="alert-info-box mt-3">
+                            <i class="fa-solid fa-circle-info me-2"></i>
+                            استشارة الطبيب قبل تناول أي فيتامينات أمر ضروري.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="info-card intervention-card h-100 p-4">
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="info-icon bg-green-soft text-success">
+                                <i class="fa-solid fa-seedling"></i>
+                            </div>
+                            <h4 class="fw-bold mb-0 ms-3">قوة التدخل المبكر</h4>
+                        </div>
+                        <p class="text-secondary lh-lg">
+                            التشخيص المبكر هو المفتاح؛ فهو يحسن <strong>السلوك، المهارات، وتطور اللغة</strong> بشكل
+                            مذهل. العلاج مفيد في أي عمر، ورغم أن الأعراض قد لا تختفي تماماً، إلا أن الأطفال يظهرون قدرة
+                            رائعة على التكيف والنجاح.
+                        </p>
+                        <ul class="benefit-list mt-3 p-0">
+                            <li><i class="fa-solid fa-check-double text-success me-2"></i> تحسين جودة الحياة</li>
+                            <li><i class="fa-solid fa-check-double text-success me-2"></i> تطوير مهارات الاستقلال</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="main-footer py-5 mt-5 ">
+        <div class="container">
+            <div class="row g-4">
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-info">
+                        <img src="./images/LOGO.png" alt="أوتي كير" class="footer-logo mb-3">
+                        <p class="text-muted small-text">
+                            أوتي كير هو رفيقك الذكي في رحلة فهم ودعم طفل التوحد. نجمع بين العلم والتكنولوجيا لنقدم لك
+                            أفضل الأدوات لمتابعة تطور طفلك بكل حب واحترافية.
+                        </p>
+                        <div class="social-links d-flex gap-3 mt-4">
+                            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="footer-title fw-bold">روابط سريعة</h6>
+                    <ul class="footer-links p-0 fw-normal">
+                        <li><a class="fw-normal" href="./index.html">الرئيسية</a></li>
+                        <li><a class="fw-normal" href="./Html/screening.html">الفحص المبكر</a></li>
+                        <li><a class="fw-normal" href="./Html/learning.html">الموارد</a></li>
+                        <li><a class="fw-normal" href="./Html/progress.html">لوحة التقدم</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="footer-title fw-bold">اشترك معنا</h6>
+                    <p class="small text-muted mb-3">اشترك لتصلك أحدث المقالات والنصائح التوعوية مباشرة.</p>
+                    <form class="newsletter-form">
+                        <div class="input-group mb-2">
+                            <input type="email" class="form-control rounded-pill-start shadow-none"
+                                placeholder="بريدك الإلكتروني">
+                            <button class="btn btn-primary rounded-pill-end px-3" type="button">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="footer-title">تواصل معنا</h6>
+                    <ul class="contact-list p-0">
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>القاهرة، مصر - شارع التكنولوجيا</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>support@auticare.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <hr class="footer-divider my-4">
+
+            <div class="footer-bottom text-center">
+                <p class="mb-0 text-muted small">
+                    جميع الحقوق محفوظة &copy; 2026 لـ <strong>أوتي كير (AutiCare)</strong>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <script src="./js/bootstrap.bundle.min.js"></script>
+
+    <!-- Responsive Navbar Script -->
+    <script>
+        const navBurger = document.getElementById('navBurger');
+        const navDrawer = document.getElementById('navDrawer');
+        const navMenu = document.querySelector('.nav-menu');
+
+        if (navBurger && navDrawer) {
+            navBurger.addEventListener('click', () => {
+                const isOpen = navDrawer.classList.toggle('is-open');
+                navBurger.classList.toggle('is-open');
+                navBurger.setAttribute('aria-expanded', isOpen);
+                navDrawer.setAttribute('aria-hidden', !isOpen);
+            });
+
+            // Close drawer when clicking links
+            document.querySelectorAll('.nav-drawer a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navDrawer.classList.remove('is-open');
+                    navBurger.classList.remove('is-open');
+                    navBurger.setAttribute('aria-expanded', false);
+                    navDrawer.setAttribute('aria-hidden', true);
+                });
+            });
+
+            // Close drawer when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!navDrawer.contains(e.target) && !navBurger.contains(e.target)) {
+                    navDrawer.classList.remove('is-open');
+                    navBurger.classList.remove('is-open');
+                    navBurger.setAttribute('aria-expanded', false);
+                    navDrawer.setAttribute('aria-hidden', true);
+                }
+            });
+        }
+    </script>
+
+</body>
+
+</html>

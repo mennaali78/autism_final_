@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تعليم الأرقام - قاموسي الأول</title>
+    <link rel="stylesheet" href="../css/all.min.css">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f9f9f9; 
+            margin: 0;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-around; 
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .counter {
+            font-size: 22px;
+            font-weight: bold;
+            color: #7f8c8d;
+            height: 30px;
+        }
+
+        .card-container {
+            width: 90%;
+            max-width: 320px;
+            height: 55vh; 
+            cursor: pointer;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            border-radius: 40px;
+            background: white;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 8px solid #f0f0f0;
+            transition: transform 0.2s ease;
+        }
+
+        /* تنسيق الرقم الكبير */
+        .number-display {
+            font-size: 120px;
+            font-weight: bold;
+            margin: 0;
+            line-height: 1;
+            color: #e67e22; /* لون برتقالي جذاب للأطفال */
+        }
+
+        .card p {
+            font-size: 40px;
+            font-weight: bold;
+            margin: 10px 0;
+            color: #2c3e50;
+        }
+
+        /* تمثيل مرئي للعدد (نقاط أو مكعبات) */
+        .dots-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 10px;
+            max-width: 80%;
+        }
+
+        .dot {
+            width: 20px;
+            height: 20px;
+            background-color: #e67e22;
+            border-radius: 50%;
+        }
+
+        .controls {
+            display: flex;
+            gap: 30px;
+            height: 100px;
+            align-items: center;
+        }
+
+        .btn-action {
+            width: 80px;
+            height: 80px;
+            border: none;
+            border-radius: 50%;
+            font-size: 35px;
+            cursor: pointer;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.1s;
+        }
+
+        .btn-next { background-color: #2ecc71; box-shadow: 0 6px 0 #27ae60; }
+        .btn-clap { background-color: #9b59b6; box-shadow: 0 6px 0 #8e44ad; }
+
+        .btn-action:active {
+            box-shadow: 0 2px 0;
+            transform: translateY(4px);
+        }
+
+        .fa-arrow-left { transform: scaleX(-1); }
+
+        .swap { animation: bounceIn 0.6s ease; }
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 0.9; transform: scale(1.1); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="clapping_audio" src="../Audios/clapping_audio.wav"></audio>
+
+    <div class="counter" id="counter">1 / 10</div>
+
+    <div class="card-container" onclick="speakCurrentWord()">
+        <div id="gameCard" class="card">
+            <h1 id="numberBig" class="number-display">١</h1>
+            <p id="wordText">وَاحِد</p>
+            <div id="dotsContainer" class="dots-container">
+                </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="btn-action btn-clap" onclick="playClap()">
+            <i class="fas fa-hands-clapping"></i>
+        </button>
+
+        <button class="btn-action btn-next" onclick="nextLesson()">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+    </div>
+
+    <script>
+        const lessons = [
+            { num: "١", text: "وَاحِد", count: 1 },
+            { num: "٢", text: "اِثْنَان", count: 2 },
+            { num: "٣", text: "ثَلَاثَة", count: 3 },
+            { num: "٤", text: "أَرْبَعَة", count: 4 },
+            { num: "٥", text: "خَمْسَة", count: 5 },
+            { num: "٦", text: "سِتَّة", count: 6 },
+            { num: "٧", text: "سَبْعَة", count: 7 },
+            { num: "٨", text: "ثَمَانِيَة", count: 8 },
+            { num: "٩", text: "تِسْعَة", count: 9 },
+            { num: "١٠", text: "عَشَرَة", count: 10 }
+        ];
+
+        let currentIndex = 0;
+
+        function updateDots(count) {
+            const container = document.getElementById('dotsContainer');
+            container.innerHTML = '';
+            for (let i = 0; i < count; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+                container.appendChild(dot);
+            }
+        }
+
+        function speakCurrentWord() {
+            window.speechSynthesis.cancel();
+            let speech = new SpeechSynthesisUtterance(lessons[currentIndex].text);
+            speech.lang = "ar-SA";
+            speech.rate = 0.8;
+            window.speechSynthesis.speak(speech);
+        }
+
+        function playClap() {
+            const audio = document.getElementById('clapping_audio');
+            if (audio) {
+                audio.currentTime = 0;
+                audio.play();
+                setTimeout(() => { audio.pause(); }, 3000); 
+            }
+            const card = document.getElementById('gameCard');
+            card.style.borderColor = "#f1c40f";
+            setTimeout(() => { card.style.borderColor = "#f0f0f0"; }, 500);
+        }
+
+        function nextLesson() {
+            currentIndex++;
+            if (currentIndex >= lessons.length) currentIndex = 0;
+            
+            const card = document.getElementById('gameCard');
+            const numBig = document.getElementById('numberBig');
+            const text = document.getElementById('wordText');
+            const counter = document.getElementById('counter');
+
+            card.classList.remove('swap');
+            void card.offsetWidth; 
+            card.classList.add('swap');
+
+            numBig.innerText = lessons[currentIndex].num;
+            text.innerText = lessons[currentIndex].text;
+            counter.innerText = `${currentIndex + 1} / ${lessons.length}`;
+            
+            updateDots(lessons[currentIndex].count);
+
+            setTimeout(speakCurrentWord, 400);
+        }
+
+        // تهيئة الصفحة عند التحميل
+        window.onload = () => { 
+            updateDots(lessons[0].count);
+            setTimeout(speakCurrentWord, 500); 
+        };
+    </script>
+</body>
+</html>

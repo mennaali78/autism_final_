@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحديد المشاعر</title>
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/shared.css">
+    <link rel="stylesheet" href="../css/all.min.css">
+
+    <style>
+        :root {
+            --primary-blue: #2b6cb0;
+            --bg-light-blue: #eaf2fb;
+            --sidebar-hover: #dce6f5;
+            --text-dark: #333;
+            --accent-purple: #6c63ff;
+            --gray-light: #f8fafc;
+        }
+        
+        body {
+            direction: rtl;
+            font-family: 'Arial', sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding-top: var(--nav-h);
+        }
+
+
+
+        /* ==== Sidebar (التصميم الأزرق المعتمد) ==== */
+        .sidebar {
+            background: var(--bg-light-blue);
+            padding: 20px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            height: fit-content;
+        }
+
+        .menu {
+            padding: 12px 15px;
+            border-radius: 15px;
+            background: var(--sidebar-hover);
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: 0.3s;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .menu:hover { background: #c8dbf3; color: var(--primary-blue); }
+        .menu.active { background: var(--primary-blue); color: white !important; }
+
+        /* ==== Main Content Area ==== */
+        .main-card {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+            text-align: center;
+            height: 100%;
+        }
+
+        .emoji-display {
+            font-size: 100px;
+            margin: 20px 0;
+            display: block;
+        }
+
+        .emotion-name {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2b6cb0;
+            margin-bottom: 30px;
+        }
+
+        .responses-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .response-btn {
+            padding: 15px;
+            border: 2px solid #eaf2fb;
+            background: #fdfdfd;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .response-btn:hover { border-color: #2b6cb0; }
+        .response-btn.selected { background-color: #2b6cb0; color: #fff; border-color: #2b6cb0; }
+
+        .btn-step {
+            padding: 10px 40px;
+            border: none;
+            border-radius: 10px;
+            background-color: #2b6cb0;
+            color: white;
+            font-size: 18px;
+        }
+
+        /* ==== Right Panel ==== */
+        .right-panel {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid #ced4da;
+            resize: none;
+        }
+
+        .log-btn {
+            width: 100%;
+            margin-top: 15px;
+            padding: 12px;
+            background-color: #2b6cb0;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ═══════════════════════ NAVBAR ═══════════════════════ -->
+<nav class="auticare-nav" role="navigation" aria-label="القائمة الرئيسية">
+  <div class="nav-wrap">
+    <div class="nav-logo">
+      <a href="../index.html" aria-label="الصفحة الرئيسية">
+        <img src="../images/LOGO.png" alt="أوتي كير">
+      </a>
+    </div>
+
+    <ul class="nav-menu" role="list">
+      <li><a href="../index.html">الرئيسية</a></li>
+      <li><a href="./screening.html">الفحص المبكر</a></li>
+      <li><a href="./resources.html">الموارد</a></li>
+      <li><a href="./progress.html">التقدم</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="./log.html" class="btn-ac btn-ac-primary">تسجيل الدخول</a>
+      <a href="./profile.html" aria-label="الملف الشخصي">
+        <img src="../images/child.jpg" class="nav-avatar" alt="الملف الشخصي">
+      </a>
+      <button type="button" class="nav-burger" id="navBurger" aria-expanded="false" aria-label="فتح القائمة">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile drawer -->
+<div class="nav-drawer" id="navDrawer" aria-hidden="true">
+  <a href="../index.html">الرئيسية</a>
+  <a href="./screening.html">الفحص المبكر</a>
+  <a href="./resources.html">الموارد</a>
+  <a href="./progress.html">التقدم</a>
+  <a href="./log.html" class="drawer-login">تسجيل الدخول</a>
+</div>
+
+<div class="container-fluid px-4 mt-4">
+    <div class="row g-4 align-items-stretch">
+        
+        <aside class="col-lg-3">
+            <div class="sidebar">
+                <a href="../Html/progress.html" class="menu">مواعيد العلاج</a>
+                <a href="../Html/communication.html" class="menu">التواصل والتفاعل</a>
+                <a href="../Html/speech.html" class="menu">تطور الكلام</a>
+                <a href="../Html/audio.html" class="menu">الاستجابة للإشارات الصوتية</a>
+                <a href="../Html/emotions.html" class="menu active">تمييز المشاعر</a>
+                <a href="../Html/meltdown.html" class="menu">متابعة النوبات</a>
+                <a href="../Html/learning.html" class="menu">مواد التعلم</a>
+            </div>
+        </aside>
+
+        <div class="col-lg-6">
+            <div class="main-card">
+                <h3>بطاقات مراقبة المشاعر</h3>
+                <p class="text-muted">اعرض البطاقة وسجل رد فعل الطفل</p>
+                <hr>
+
+                <span class="emoji-display" id="emoji">😊</span>
+                <div class="emotion-name" id="name">سعيد</div>
+
+                <div class="responses-grid">
+                    <button class="response-btn" onclick="mark(this)">عرفها فوراً</button>
+                    <button class="response-btn" onclick="mark(this)">احتاج مساعدة</button>
+                    <button class="response-btn" onclick="mark(this)">لم يستجب</button>
+                    <button class="response-btn" onclick="mark(this)">قلد التعبير</button>
+                </div>
+
+                <div class="d-flex justify-content-center gap-3">
+                    <button class="btn-step" onclick="prev()">السابق</button>
+                    <button class="btn-step" onclick="next()">التالي</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3">
+            <div class="right-panel text-center">
+                <h5>ملاحظات الجلسة</h5>
+                <hr>
+                <textarea placeholder="اكتب ملاحظاتك هنا..."></textarea>
+                <label class="d-block mt-3 text-end fw-bold">مستوى التفاعل:</label>
+                <select class="form-select mt-1">
+                    <option>مرتفع</option>
+                    <option selected>متوسط</option>
+                    <option>ضعيف</option>
+                </select>
+                <button class="log-btn">حفظ الجلسة</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const data = [
+        { n: "سعيد", e: "😊" },
+        { n: "حزين", e: "😢" },
+        { n: "غاضب", e: "😠" },
+        { n: "خائف", e: "😨" },
+        { n: "مندهش", e: "😲" }
+    ];
+    let idx = 0;
+
+    function next() { idx = (idx + 1) % data.length; update(); }
+    function prev() { idx = (idx - 1 + data.length) % data.length; update(); }
+    function update() {
+        document.getElementById('emoji').innerText = data[idx].e;
+        document.getElementById('name').innerText = data[idx].n;
+        document.querySelectorAll('.response-btn').forEach(b => b.classList.remove('selected'));
+    }
+    function mark(btn) {
+        document.querySelectorAll('.response-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+    }
+</script>
+
+<script>
+  // ── Navbar hamburger ──
+  (function () {
+    var burger = document.getElementById('navBurger');
+    var drawer = document.getElementById('navDrawer');
+    if (!burger || !drawer) return;
+
+    function openDrawer() {
+      drawer.classList.add('is-open');
+      burger.classList.add('is-open');
+      burger.setAttribute('aria-expanded', 'true');
+      drawer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('is-open');
+      burger.classList.remove('is-open');
+      burger.setAttribute('aria-expanded', 'false');
+      drawer.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    burger.addEventListener('click', function () {
+      drawer.classList.contains('is-open') ? closeDrawer() : openDrawer();
+    });
+
+    document.addEventListener('click', function (e) {
+      if (drawer.classList.contains('is-open') &&
+          !drawer.contains(e.target) &&
+          !burger.contains(e.target)) {
+        closeDrawer();
+      }
+    });
+
+    drawer.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', closeDrawer);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeDrawer();
+    });
+  }());
+</script>
+
+</body>
+</html>

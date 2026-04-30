@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة الذاكرة الاحترافية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6c5ce7;
+            --bg-color: #f0f2f5;
+            --card-back: #2d3436;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .stats-panel {
+            background: white;
+            padding: 15px 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex;
+            gap: 40px;
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .level-select {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: 'Cairo';
+            font-weight: bold;
+            transition: 0.3s;
+            background: #dfe6e9;
+        }
+
+        button.active { background: var(--primary-color); color: white; }
+
+        /* حاوية اللعبة */
+        .game-board {
+            display: grid;
+            gap: 15px;
+            perspective: 1000px; /* ضروري لتأثير الـ 3D */
+        }
+
+        /* تصميم الكارت */
+        .card {
+            width: 110px;
+            height: 140px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        /* حالة قلب الكارت */
+        .card.flip {
+            transform: rotateY(180deg);
+        }
+
+        /* أوجه الكارت */
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden; /* أهم خاصية: تخفي الوجه الخلفي */
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* ضهر الكارت (اللي الطفل بيشوفه في الأول) */
+        .card-front {
+            background: var(--primary-color);
+            z-index: 2; /* لضمان أنه فوق الصورة دائماً */
+        }
+        
+        .card-front::after {
+            content: '؟';
+            font-size: 3rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* وش الكارت (اللي فيه الصورة) */
+        .card-back {
+            background: white;
+            transform: rotateY(180deg); /* مقلوب جاهز خلف الضهر */
+            z-index: 1;
+        }
+
+        .card-back img {
+            width: 85%;
+            height: 85%;
+            object-fit: contain;
+        }
+
+        /* تأثير عند المطابقة */
+        .card.matched {
+            pointer-events: none;
+            visibility: hidden; /* يختفي الكارت بعد المطابقة بشكل احترافي */
+            transition: visibility 0s 0.6s, opacity 0.6s linear;
+            opacity: 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1 style="color: var(--primary-color);">لعبة تطابق الصور 🧩</h1>
+
+    <div class="level-select">
+        <button onclick="initGame(2)" id="btn2">سهل</button>
+        <button onclick="initGame(4)" id="btn4">متوسط</button>
+        <button onclick="initGame(6)" id="btn6">صعب</button>
+    </div>
+
+    <div class="stats-panel">
+        <div>⏱ الوقت: <span id="timer">0</span>ث</div>
+        <div>⭐ النتيجة: <span id="score">0</span></div>
+    </div>
+
+    <div class="game-board" id="board"></div>
+
+    <script>
+        const boardElement = document.getElementById('board');
+        const timerElement = document.getElementById('timer');
+        const scoreElement = document.getElementById('score');
+
+        const images = [
+            { id: 1, src: '../images/apple.jpg' },
+            { id: 2, src: '../images/banana.jpg' },
+            { id: 3, src: '../images/orange.jpg' },
+            { id: 4, src: '../images/فراوله.jpg' },
+            { id: 5, src: '../images/عنب.jpg' },
+            { id: 6, src: '../images/بطيخ.jpg' }
+        ];
+
+        let firstCard = null, secondCard = null;
+        let lockBoard = false;
+        let score = 0;
+        let matchedPairs = 0;
+        let time = 0;
+        let timerStarted = false;
+        let interval;
+
+        function initGame(count) {
+            // ريست لكل شيء
+            boardElement.innerHTML = '';
+            clearInterval(interval);
+            time = 0;
+            score = 0;
+            matchedPairs = 0;
+            timerStarted = false;
+            timerElement.innerText = '0';
+            scoreElement.innerText = '0';
+            
+            document.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+            document.getElementById('btn'+count).classList.add('active');
+
+            // تجهيز الكروت
+            let gameItems = images.slice(0, count);
+            let deck = [...gameItems, ...gameItems];
+            deck.sort(() => Math.random() - 0.5);
+
+            // تحديد عدد الأعمدة
+            boardElement.style.gridTemplateColumns = `repeat(${count > 2 ? 4 : 2}, 1fr)`;
+
+            deck.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.dataset.id = item.id;
+                card.innerHTML = `
+                    <div class="card-face card-front"></div>
+                    <div class="card-back">
+                        <img src="${item.src}" onerror="this.parentElement.innerHTML='🖼️'">
+                    </div>
+                `;
+                card.addEventListener('click', flipCard);
+                boardElement.appendChild(card);
+            });
+        }
+
+        function flipCard() {
+            if (lockBoard || this === firstCard) return;
+
+            // ابدأ التايمر عند أول كارت يتم قلبه
+            if (!timerStarted) {
+                timerStarted = true;
+                interval = setInterval(() => {
+                    time++;
+                    timerElement.innerText = time;
+                }, 1000);
+            }
+
+            this.classList.add('flip');
+
+            if (!firstCard) {
+                firstCard = this;
+                return;
+            }
+
+            secondCard = this;
+            checkMatch();
+        }
+
+        function checkMatch() {
+            let isMatch = firstCard.dataset.id === secondCard.dataset.id;
+            isMatch ? disableCards() : unflipCards();
+        }
+
+        function disableCards() {
+            score += 10;
+            scoreElement.innerText = score;
+            matchedPairs++;
+
+            setTimeout(() => {
+                firstCard.classList.add('matched');
+                secondCard.classList.add('matched');
+                resetBoard();
+                
+                // التأكد من الفوز
+                if (document.querySelectorAll('.card:not(.matched)').length === 0) {
+                    clearInterval(interval);
+                    alert(`أحسنت! فزت في ${time} ثانية بنتيجة ${score}`);
+                }
+            }, 600);
+        }
+
+        function unflipCards() {
+            lockBoard = true;
+            setTimeout(() => {
+                firstCard.classList.remove('flip');
+                secondCard.classList.remove('flip');
+                resetBoard();
+            }, 1000);
+        }
+
+        function resetBoard() {
+            [firstCard, secondCard] = [null, null];
+            lockBoard = false;
+        }
+
+        // تشغيل اللعبة تلقائياً بمستوى سهل
+        initGame(2);
+    </script>
+</body>
+</html>

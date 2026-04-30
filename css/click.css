@@ -1,0 +1,61 @@
+body {
+    text-align: center;
+    font-family: Arial;
+    background: #f0f8ff;
+}
+
+h1 {
+    color: #333;
+}
+
+.info {
+    margin: 15px;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+#gameArea {
+    width: 80%;
+    height: 400px;
+    margin: auto;
+    border: 2px solid #ccc;
+    position: relative;
+    background: white;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.circle {
+   
+    border-radius: 50%;
+    position: absolute;
+    cursor: pointer;
+    animation: move 3s linear infinite;
+       width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    position: absolute;
+    cursor: pointer;
+}
+
+
+
+/* حركة عشوائية */
+@keyframes move {
+    0% { transform: translate(0,0); }
+    50% { transform: translate(100px, 150px); }
+    100% { transform: translate(0,0); }
+}
+
+button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 18px;
+    border: none;
+    background: #4CAF50;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+}

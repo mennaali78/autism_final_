@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة السلوك الذكي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6C5CE7;
+            --right: #00B894;
+            --wrong: #D63031;
+            --bg: #F8F9FA;
+        }
+
+        * { box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+
+        body {
+            background-color: var(--bg);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .main-card {
+            background: white;
+            width: 100%;
+            max-width: 800px;
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            border: 8px solid #FFF;
+        }
+
+        .header { margin-bottom: 20px; }
+
+        /* شريط التقدم */
+        .progress-bar {
+            height: 10px;
+            background: #E0E6ED;
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        #progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--primary);
+            transition: 0.5s;
+        }
+
+        /* منطقة الصورة */
+        .scene-display {
+            width: 100%;
+            max-width: 500px;
+            height: 350px;
+            margin: 0 auto 30px;
+            background: #F1F2F6;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 3px solid #EDF2F7;
+        }
+
+        .scene-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* أزرار القرار */
+        .choice-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .choice-btn {
+            border: none;
+            background: white;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 50%;
+            padding: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .choice-btn:hover { transform: scale(1.15); }
+        .choice-btn:active { transform: scale(0.9); }
+
+        .icon-img { width: 100px; height: 100px; }
+
+        #feedback-text {
+            height: 40px;
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .success-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 150px;
+            z-index: 10;
+            transition: 0.5s;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-card">
+    <div class="header">
+        <h1 id="task-title">هل هذا سلوك صحيح؟</h1>
+        <div class="progress-bar"><div id="progress-fill"></div></div>
+    </div>
+
+    <div class="scene-display">
+        <img id="scene-img" src="" class="scene-image" alt="الموقف">
+    </div>
+
+    <div class="choice-container">
+        <button class="choice-btn" onclick="checkAnswer(false)">
+            <img src="../images/خطا.jpg" class="icon-img" alt="خطأ">
+            <p style="color: var(--wrong); font-weight: bold; margin: 5px 0 0;">خطأ</p>
+        </button>
+
+        <button class="choice-btn" onclick="checkAnswer(true)">
+            <img src="../images/صح.jpg" class="icon-img" alt="صح">
+            <p style="color: var(--right); font-weight: bold; margin: 5px 0 0;">صح</p>
+        </button>
+    </div>
+
+    <div id="feedback-text"></div>
+    <div class="success-overlay" id="celebration">🌟</div>
+</div>
+
+<audio id="successSound" src="https://www.soundjay.com/human/sounds/applause-01.mp3"></audio>
+
+<script>
+    // مصفوفة المواقف (أضيفي صورك هنا)
+    const levels = [
+        { img: "../images/كهرباء.jpg", isRight: false, msg: "لا تلمس الكهرباء، هذا خطر!", audio: "هل نلمس الكهرباء؟" },
+        { img: "../images/لعب.jpg", isRight: true, msg: "أحسنت! مشاركة الألعاب سلوك رائع", audio: "هل نشارك ألعابنا مع أصدقائنا؟" },
+        { img: "../images/عبور.jpg", isRight: false, msg: "خطر! يجب عبور الطريق مع الكبار", audio: "هل نعبر الطريق وحدنا؟" },
+        { img: "../images/غسل_اليدين.jpg", isRight: true, msg: "ممتاز! غسل اليدين يحمينا من الأمراض", audio: "هل نغسل أيدينا قبل الأكل؟" },
+        { img: "../images/سلة.jpg", isRight: false, msg: "نضع القمامة في السلة دائماً", audio: "هل نرمي القمامة على الأرض؟" }
+    ];
+
+    let currentLevel = 0;
+    const sceneImg = document.getElementById('scene-img');
+    const feedbackText = document.getElementById('feedback-text');
+    const progressFill = document.getElementById('progress-fill');
+
+    function initLevel() {
+        if (currentLevel >= levels.length) {
+            document.querySelector('.main-card').innerHTML = "<h1>ممتاز! أنت طفل ذكي وتعرف السلوكيات الصحيحة 🏆</h1>";
+            return;
+        }
+
+        const lv = levels[currentLevel];
+        sceneImg.src = lv.img;
+        feedbackText.innerText = "";
+        feedbackText.style.color = "inherit";
+        progressFill.style.width = ((currentLevel + 1) / levels.length) * 100 + "%";
+        
+        speak(lv.audio);
+    }
+
+    function speak(text) {
+        window.speechSynthesis.cancel();
+        const msg = new SpeechSynthesisUtterance(text);
+        msg.lang = 'ar-SA';
+        window.speechSynthesis.speak(msg);
+    }
+
+    function checkAnswer(answer) {
+        const lv = levels[currentLevel];
+        if (answer === lv.isRight) {
+            // إجابة صحيحة (اختار صح لسلوك صح أو خطأ لسلوك خطأ)
+            document.getElementById('successSound').play();
+            feedbackText.innerText = lv.msg;
+            feedbackText.style.color = "var(--right)";
+            
+            const celebration = document.getElementById('celebration');
+            celebration.style.transform = 'translate(-50%, -50%) scale(1)';
+            
+            setTimeout(() => {
+                celebration.style.transform = 'translate(-50%, -50%) scale(0)';
+                currentLevel++;
+                initLevel();
+            }, 2500);
+        } else {
+            // إجابة خاطئة
+            feedbackText.innerText = "فكر مرة أخرى.. انظر جيداً للصورة";
+            feedbackText.style.color = "var(--wrong)";
+            speak("انظر جيداً، هل هذا التصرف صحيح؟");
+        }
+    }
+
+    initLevel();
+</script>
+</body>
+</html>

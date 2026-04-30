@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم أوتي كير</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #6c63ff; /* اللون البنفسجي الأساسي للموقع */
+            --secondary-color: #4834d4;
+            --accent-color: #ff7675;
+            --bg-body: #f0f2f5;
+            --card-bg: #ffffff;
+            --text-main: #2d3436;
+            --text-muted: #636e72;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* ════════════════ NAVBAR ════════════════ */
+        .auticare-nav {
+            background: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-logo img { height: 45px; }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            margin: 0;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover, .nav-menu a.active { color: var(--primary-color); }
+
+        .nav-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-color);
+            cursor: pointer;
+        }
+
+        /* ════════════════ DASHBOARD LAYOUT ════════════════ */
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 300px 1fr 300px;
+            gap: 25px;
+            padding: 30px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+            border: 1px solid rgba(108, 99, 255, 0.1);
+        }
+
+        /* ════════════════ LEFT PANEL ════════════════ */
+        .profile-section { text-align: center; }
+        .profile-avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: url('../images/child.jpg') center/cover;
+            margin: 0 auto 15px;
+            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.2);
+            border: 4px solid white;
+        }
+
+        .info-box {
+            background: #f8f9ff;
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: right;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        /* ════════════════ CENTER PANEL ════════════════ */
+        .section-title {
+            font-weight: 800;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-color);
+        }
+
+        .medical-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .medical-item {
+            background: #ffffff;
+            border: 1px solid #edf0f5;
+            padding: 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .medical-item:hover {
+            border-color: var(--primary-color);
+            background: #f4f3ff;
+            transform: scale(1.02);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        /* ════════════════ RIGHT PANEL ════════════════ */
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        /* Switch Styling */
+        .switch { position: relative; width: 45px; height: 24px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #ddd; transition: .4s; border-radius: 34px;
+        }
+        input:checked + .slider { background-color: var(--primary-color); }
+        .slider:before {
+            position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px;
+            background-color: white; transition: .4s; border-radius: 50%;
+        }
+        input:checked + .slider:before { transform: translateX(21px); }
+
+        .btn-logout {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: var(--transition);
+        }
+
+        .btn-logout:hover { background: #e84118; box-shadow: 0 5px 15px rgba(232, 65, 24, 0.3); }
+
+        /* ════════════════ RESPONSIVE ════════════════ */
+        @media (max-width: 1100px) {
+            .dashboard-container { grid-template-columns: 1fr 1fr; }
+            .center-panel { grid-column: span 2; order: -1; }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container { grid-template-columns: 1fr; }
+            .center-panel { grid-column: span 1; }
+            .medical-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="auticare-nav">
+        <div class="nav-logo"><img src="../images/LOGO.png" alt="أوتي كير"></div>
+        <ul class="nav-menu">
+            <li><a href="../index.html">الرئيسية</a></li>
+            <li><a href="./screening.html">الفحص</a></li>
+            <li><a href="./resources.html">الموارد</a></li>
+            <li><a href="./progress.html" class="active">التقدم</a></li>
+        </ul>
+        <div class="nav-actions">
+            <img src="../images/child.jpg" class="nav-avatar" alt="الملف">
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        
+        <aside class="left-panel">
+            <div class="glass-card profile-section">
+                <div class="profile-avatar"></div>
+                <h2 style="margin: 10px 0 5px">آدم محمد</h2>
+                <p style="color: var(--text-muted); font-size: 0.9rem">رقم المستخدم: #4409</p>
+                
+                <div class="setting-row" style="background: #fff8e1; padding: 10px; border-radius: 12px; margin-top: 15px">
+                    <span style="font-weight: 700">وضع الأطفال 👶</span>
+                    <label class="switch">
+                        <input type="checkbox" id="kidsMode">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-row"><span>العمر:</span> <strong>7 سنوات</strong></div>
+                    <div class="info-row"><span>التشخيص:</span> <strong>توحد بسيط</strong></div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="center-panel">
+            <div class="glass-card" style="margin-bottom: 25px;">
+                <h2 class="section-title"><i class="fas fa-file-medical"></i> الملفات الطبية</h2>
+                <div class="medical-grid">
+                    <div class="medical-item"><i class="fas fa-eye"></i> تقرير العيون</div>
+                    <div class="medical-item"><i class="fas fa-ear-listen"></i> تقييم السمع</div>
+                    <div class="medical-item"><i class="fas fa-brain"></i> فحص الأعصاب</div>
+                    <div class="medical-item"><i class="fas fa-comment"></i> تقييم النطق</div>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <h2 class="section-title"><i class="fas fa-chart-line"></i> مخطط التطور</h2>
+                <div class="chart-container">
+                    <canvas id="progressChart"></canvas>
+                </div>
+            </div>
+        </main>
+
+        <aside class="right-panel">
+            <div class="glass-card">
+                <h2 class="section-title"><i class="fas fa-cog"></i> الإشعارات</h2>
+                <div class="setting-row">
+                    <span>تحديثات التقدم</span>
+                    <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                </div>
+                <div class="setting-row">
+                    <span>تذكير المواعيد</span>
+                    <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+                </div>
+                <button class="btn-logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button>
+            </div>
+        </aside>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // كود الرسم البياني - تأكد من تحميل المكتبة أولاً
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('progressChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو'],
+                    datasets: [{
+                        label: 'مستوى التفاعل',
+                        data: [50, 65, 60, 85, 92],
+                        borderColor: '#6c63ff',
+                        backgroundColor: 'rgba(108, 99, 255, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 3,
+                        pointRadius: 5,
+                        pointBackgroundColor: '#6c63ff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: '#f0f0f0' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        });
+
+        // زر وضع الأطفال
+        document.getElementById('kidsMode').addEventListener('change', function() {
+            if(this.checked) {
+                alert("تم تفعيل وضع الأطفال! جاري الانتقال...");
+                setTimeout(() => window.location.href = "puzzel-page.html", 1000);
+            }
+        });
+    </script>
+</body>
+</html>
